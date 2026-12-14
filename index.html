@@ -1,0 +1,1403 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Brouci – Coleoptera 4K, živý ekosystém brouků</title>
+<meta name="description" content="Objevte fascinující svět brouků: sedm druhů jako interaktivní 3D modely, procházka lesem, anatomie a kvíz.">
+<meta name="theme-color" content="#08120D">
+<meta name="claude:search" content="Interaktivní česká vzdělávací stránka o broucích: rolovací úvod o krovkách, stavbě těla a proměně dokonalé, 3D studio sedmi druhů s možností nahrát vlastní model nebo fotku, 3D procházka lesem se čtyřmi náladami a syntetizovanými zvuky lesa, anatomie s body a kvíz s odznakem Mistr entomolog. Tmavý lesní vzhled jako přírodovědná expozice: roháč na mechem porostlém kmeni, velké patkové písmo Newsreader, slonovinová typografie.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/les-hero.webp" media="(min-width:721px)"><link rel="preload" as="image" href="img/les-hero-m.webp" media="(max-width:720px)">
+<script>document.documentElement.classList.add('js');try{if(navigator.userAgentData&&navigator.userAgentData.brands.some(b=>/Chromium/.test(b.brand)))document.documentElement.classList.add('lgsvg')}catch(e){}</script>
+<style>
+/* VOICE: přírodovědná expozice, klidná a zvídavá – jako číst výstavní štítek v muzeu
+   IDEA: digitální vitrína uprostřed lesa; úvod je jeden pečlivě nasvícený exponát na kmeni
+   PICTURE: 3D roháč obecný na mechem porostlém dubovém kmeni, obří slovo „Brouci“ za ním
+   COLOUR: noc #08120D, les #0C1A13, oliva #26301C, mech #7C9460, slonovina #EFE8D6, bledá limetka #D6E2A8, šampaň #D8C79E; jantar #D9965A jen výjimečně
+   TYPE: Newsreader v optické velikosti pro titulky (nadpisy, štítky exponátů; Cormorant má v češtině chybně posazené háčky) + Manrope (navigace, text, tlačítka)
+   LAYOUT: úvod ve třech pásmech (text, exponát, dva vybrané druhy), pod ním tenký informační pruh; dál původní sekce v novém systému */
+:root{color-scheme:dark;--night:#08120D;--bg:#0C1A13;--bg2:#0F1F17;--olive:#26301C;--moss:#7C9460;--ivory:#EFE8D6;--lime:#D6E2A8;--champ:#D8C79E;--amb:#D9965A;--em:#A9C27E;
+  --ink:var(--ivory);--mute:#AEB8A6;--line:rgba(239,232,214,.11);--gl:rgba(239,232,214,.035);
+  --serif:Newsreader,Georgia,'Times New Roman',serif;--sans:Manrope,system-ui,-apple-system,'Segoe UI',sans-serif;--ease:cubic-bezier(.2,.7,.15,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:500;line-height:1.04;text-wrap:balance;margin:0 0 .45em;letter-spacing:-.005em}
+h2{font-size:clamp(34px,4.4vw,56px);font-weight:300;letter-spacing:-.02em}h3{font-size:26px;font-weight:400}
+h4{font:600 14px/1.4 var(--sans);color:var(--champ);margin:1.5em 0 .45em;letter-spacing:.01em}
+p{margin:0 0 1em}a{color:var(--lime)}
+::selection{background:rgba(214,226,168,.3)}
+.band{padding:clamp(64px,9vw,128px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.gl{background:var(--gl);border:1px solid var(--line);border-radius:14px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:rgba(239,232,214,.04);color:var(--ink);font:600 14.5px var(--sans);cursor:pointer;text-decoration:none;white-space:nowrap;transition:background .25s,border-color .25s,color .25s}
+[hidden]{display:none!important}
+.btn:hover{background:rgba(239,232,214,.1);border-color:rgba(239,232,214,.2)}
+.btn.pri{background:var(--ivory);color:var(--bg);border-color:transparent}.btn.pri:hover{background:#fff}
+.btn.on{background:rgba(214,226,168,.14);color:var(--lime);border-color:rgba(214,226,168,.38)}.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn svg{width:18px;height:18px;flex:none}
+:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.lead{color:var(--mute);font-size:17px;max-width:62ch}.lbl{color:var(--champ);font:italic 400 17px/1.3 var(--serif);margin-bottom:10px}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#druhy">Přeskočit na sbírku druhů</a>
+<style>
+.skip{position:fixed;left:12px;top:-60px;z-index:200;background:var(--ivory);color:var(--bg);padding:10px 16px;border-radius:8px;font-weight:600}.skip:focus{top:12px}
+/* ---------- hlavička ---------- */
+.hdr{position:fixed;top:0;left:0;right:0;z-index:60;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:22px clamp(16px,4vw,56px);transition:padding .5s var(--ease)}
+.hdr::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(8,18,13,.93);backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);border-bottom:1px solid var(--line);opacity:0;transition:opacity .5s}
+.hdr.solid{padding-block:10px}.hdr.solid::before{opacity:1}
+.logo{justify-self:start;display:flex;align-items:center;gap:12px;color:var(--ivory);text-decoration:none}
+.logo svg{width:28px;height:28px;flex:none;color:var(--lime)}
+.lw{font:400 24px/1 var(--serif);letter-spacing:-.01em}
+.lsub{font:600 10px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--champ);padding-left:12px;border-left:1px solid rgba(239,232,214,.22)}
+.mnav{display:flex;gap:clamp(18px,2.6vw,40px)}
+.mnav a{position:relative;color:rgba(239,232,214,.7);text-decoration:none;font:500 14px var(--sans);letter-spacing:.02em;padding:8px 0;transition:color .3s}
+.mnav a::after{content:"";position:absolute;left:0;right:0;bottom:3px;height:1px;background:var(--lime);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
+.mnav a:hover,.mnav a[aria-current="true"]{color:var(--ivory)}.mnav a:hover::after,.mnav a[aria-current="true"]::after{transform:scaleX(1);transform-origin:left}
+.hact{justify-self:end;display:flex;gap:4px;align-items:center}
+.ib{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:1px solid transparent;background:none;color:var(--ivory);cursor:pointer;padding:0;transition:border-color .3s,background .3s,color .3s}
+.ib:hover{border-color:rgba(239,232,214,.18);background:rgba(239,232,214,.05)}.ib svg{width:19px;height:19px}.ib.on{color:var(--lime);border-color:rgba(214,226,168,.35)}
+.ib kbd{display:none}
+.menuBtn{display:none!important}
+@media(max-width:960px){
+  .hdr{grid-template-columns:1fr auto}
+  .mnav{position:fixed;left:0;right:0;top:0;height:100vh;height:100dvh;z-index:-2;flex-direction:column;justify-content:center;gap:4px;padding:0 max(8vw,24px);background:rgba(8,18,13,.985);opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+  .mnav.open{opacity:1;visibility:visible}
+  .mnav a{font:300 clamp(34px,9vw,50px)/1.2 var(--serif);color:var(--ivory);padding:4px 0;align-self:flex-start}
+  .mnav a::after{bottom:6px}
+  .menuBtn{display:grid!important}
+  body.menu-open{overflow:hidden}
+}
+@media(max-width:1180px){.lsub{display:none}}
+</style>
+<header class="hdr" id="hdr">
+  <a class="logo" href="#top" aria-label="Brouci, Coleoptera 4K – zpět na úvod">
+    <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><path d="M16 9.5c-4.6 0-7 3.6-7 8.6 0 5.4 3 9.4 7 9.4s7-4 7-9.4c0-5-2.4-8.6-7-8.6Z"/><path d="M16 12v15.4M12.6 9.6c.6-1.8 1.8-2.8 3.4-2.8s2.8 1 3.4 2.8"/><path d="M14 7.2 11.4 3.6M18 7.2l2.6-3.6M9.3 15.5 5 13.6M22.7 15.5l4.3-1.9M9 20.4 4.6 21.6M23 20.4l4.4 1.2M10.4 24.6 7 28M21.6 24.6 25 28"/></svg>
+    <span class="lw">Brouci</span><span class="lsub">Coleoptera 4K</span>
+  </a>
+  <nav class="mnav" id="mnav" aria-label="Hlavní navigace">
+    <a href="#top">Úvod</a><a href="#druhy">Druhy</a><a href="#ekosystem">Ekosystém</a><a href="#zajimavosti">Zajímavosti</a><a href="#o-projektu">O projektu</a>
+  </nav>
+  <div class="hact">
+    <button class="ib" id="searchBtn" aria-label="Hledat (klávesa /)" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
+    <button class="ib snd" aria-label="Zvuky lesa" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg><span class="t sr">Zvuky lesa</span></button>
+    <button class="ib menuBtn" id="menuBtn" aria-label="Otevřít menu" aria-expanded="false" aria-controls="mnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 8h16M4 16h10"/></svg></button>
+  </div>
+</header>
+
+<style>
+/* ---------- úvod (hero) ---------- */
+.hero{position:relative;min-height:max(100vh,680px);display:flex;flex-direction:column;overflow:hidden;isolation:isolate;background:var(--night)}
+.hbg{position:absolute;left:-12px;top:0;width:calc(100% + 24px);height:100%;z-index:-3;background:#0b170f url(img/les-hero.webp) 50% 72%/cover no-repeat;transform:translate3d(var(--mx,0px),var(--py,0px),0);will-change:transform}
+.hero{--mx:0px}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;background:
+  linear-gradient(90deg,rgba(8,18,13,.9) 0%,rgba(8,18,13,.66) 27%,rgba(8,18,13,.12) 50%,rgba(8,18,13,0) 64%,rgba(8,18,13,.3) 86%,rgba(8,18,13,.55) 100%),
+  linear-gradient(180deg,rgba(8,18,13,.7) 0%,rgba(8,18,13,0) 20%,rgba(8,18,13,0) 74%,rgba(8,18,13,.88) 93%,var(--bg) 100%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;opacity:.05;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hstage{position:absolute;inset:0;z-index:1;pointer-events:none}
+.hstage canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;opacity:0;transition:opacity 1.6s var(--ease);transform:translate3d(var(--mx,0px),var(--py,0px),0)}
+.hstage.on canvas{opacity:1}
+.hposter{position:absolute;left:55%;top:56%;width:min(44vw,720px);transform:translate(-50%,-50%);opacity:0;transition:opacity 1s;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45))}
+.hstage.fail .hposter{opacity:1}
+.hload{position:absolute;left:55%;top:58%;transform:translate(-50%,-50%);font:italic 300 15px var(--serif);color:rgba(239,232,214,.6);transition:opacity .6s;white-space:nowrap}
+.hload i{display:block;height:1px;margin-top:10px;background:rgba(239,232,214,.15);overflow:hidden}.hload i b{display:block;height:100%;width:var(--p,8%);background:var(--lime);transition:width .4s}
+.hstage.ready .hload,.hstage.fail .hload{opacity:0}
+.hgrid{flex:1;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) minmax(300px,392px);grid-template-rows:1fr auto;column-gap:clamp(20px,3vw,48px);padding:clamp(120px,17vh,180px) clamp(16px,4vw,56px) clamp(24px,4vh,44px)}
+.hcopy{grid-column:1;grid-row:1/3;align-self:center;padding-bottom:4vh}
+.kick{position:relative;z-index:2;display:flex;align-items:center;gap:14px;font:600 11.5px/1 var(--sans);letter-spacing:.34em;text-transform:uppercase;color:var(--champ);margin:0 0 clamp(24px,3.6vh,44px)}
+.kick::before{content:"";width:36px;height:1px;background:currentColor;opacity:.7}
+.hword{position:relative;z-index:2;font:300 clamp(96px,13.4vw,256px)/.84 var(--serif);letter-spacing:-.045em;margin:0 0 clamp(22px,3.6vh,40px) -.06em;color:var(--ivory);white-space:nowrap}
+.hword span{display:inline-block;background:linear-gradient(180deg,#F6F1E4 30%,#D9CDAB 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding:.14em .03em .1em;margin:-.14em 0 0}
+.hintro{position:relative;z-index:2;font:400 clamp(16px,1.2vw,18.5px)/1.7 var(--sans);color:rgba(239,232,214,.8);max-width:34ch;margin:0 0 clamp(26px,4vh,40px)}
+.hcta{position:relative;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:14px 30px}
+.cta{display:inline-flex;align-items:center;gap:18px;height:56px;padding:0 8px 0 28px;border-radius:999px;background:var(--ivory);color:var(--bg);font:600 15px var(--sans);letter-spacing:.01em;text-decoration:none;transition:background .3s}
+.cta .ar{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--bg);color:var(--ivory);transition:transform .5s var(--ease)}
+.cta .ar svg,.cta2 .ar svg{width:16px;height:16px}
+.cta:hover{background:#fff}.cta:hover .ar{transform:translateX(4px)}
+/* tekuté sklo (převzato z komponenty LiquidButton: vnitřní světlé hrany + SVG filtr, který lomí pozadí jako sklo) */
+.lg{position:relative;isolation:isolate;transition:transform .3s var(--ease),background .3s}
+.lg-warp{position:absolute;inset:0;z-index:-1;border-radius:inherit;overflow:hidden;pointer-events:none;-webkit-backdrop-filter:blur(7px) saturate(1.5) brightness(1.08);backdrop-filter:blur(7px) saturate(1.5) brightness(1.08)}
+.lgsvg .lg-warp{-webkit-backdrop-filter:url(#container-glass);backdrop-filter:url(#container-glass)}
+.lg-rim{position:absolute;inset:0;z-index:0;border-radius:inherit;pointer-events:none;transition:box-shadow .3s;box-shadow:0 0 8px rgba(0,0,0,.03),0 2px 6px rgba(0,0,0,.08),inset 3px 3px .5px -3.5px rgba(255,255,255,.09),inset -3px -3px .5px -3.5px rgba(255,255,255,.85),inset 1px 1px 1px -.5px rgba(255,255,255,.6),inset -1px -1px 1px -.5px rgba(255,255,255,.6),inset 0 0 6px 6px rgba(255,255,255,.12),inset 0 0 2px 2px rgba(255,255,255,.06),0 0 12px rgba(0,0,0,.15)}
+.lg>:not(.lg-warp):not(.lg-rim){position:relative;z-index:1}
+.cta.lg{background:rgba(239,232,214,.07);color:var(--ivory);text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.cta.lg .ar{background:var(--ivory);color:var(--bg)}
+.cta.lg:hover{background:rgba(239,232,214,.12);transform:scale(1.04)}
+.cta.lg:active{transform:scale(.98)}
+.cta2 .ar.lg{border:0;background:rgba(239,232,214,.05)}
+.cta2:hover .ar.lg{transform:rotate(-30deg) scale(1.08)}
+.cta.lg:focus-visible{outline:2px solid var(--lime);outline-offset:4px}
+.cta2{display:inline-flex;align-items:center;gap:14px;color:var(--ivory);font:600 15px var(--sans);text-decoration:none;padding:6px 0}
+.cta2 .ar{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(239,232,214,.3);transition:border-color .3s,transform .6s var(--ease)}
+.cta2 .ar svg{width:20px;height:20px}
+.cta2 span:last-child{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .5s var(--ease)}
+.cta2:hover .ar{border-color:var(--lime);transform:rotate(-30deg)}.cta2:hover span:last-child{background-size:100% 1px}
+/* štítek exponátu */
+.htag{position:absolute;z-index:2;left:0;top:0;transform:translate3d(var(--tx,-999px),var(--ty,0px),0);display:flex;flex-direction:column;align-items:flex-start;gap:10px;color:var(--ivory);text-decoration:none;opacity:0;transition:opacity 1s .6s}
+.hstage.ready~.htag{opacity:1}
+.htag::after{content:"";order:2;width:1px;height:var(--lh,64px);margin-left:2px;background:linear-gradient(rgba(239,232,214,.6),transparent)}
+.htag::before{content:"";order:3;width:5px;height:5px;margin:-4px 0 0 0;border-radius:50%;background:var(--ivory);box-shadow:0 0 0 4px rgba(239,232,214,.15)}
+.htag b{display:block;font:400 18px/1.15 var(--serif)}.htag i{display:block;font:italic 300 14px/1.35 var(--serif);color:var(--champ)}
+.htag small{display:inline-block;margin-top:6px;font:600 11px var(--sans);letter-spacing:.06em;color:rgba(239,232,214,.6);transition:color .3s}
+.htag:hover small{color:var(--lime)}
+/* vybrané druhy */
+.hfeat{grid-column:3;grid-row:1/3;align-self:center;display:flex;flex-direction:column;gap:14px;position:relative;z-index:2;margin-top:8vh}
+.hfeat>p{font:italic 400 18px var(--serif);color:var(--champ);margin:0 0 2px 2px}
+.fcard{position:relative;display:grid;grid-template-columns:124px minmax(0,1fr) auto;align-items:center;gap:18px;padding:10px 18px 10px 10px;border-radius:16px;color:var(--ivory);text-decoration:none;background:linear-gradient(115deg,rgba(38,48,28,.78),rgba(10,22,15,.72));border:1px solid rgba(239,232,214,.09);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:border-color .4s,background .4s,transform .6s var(--ease)}
+.fimg{height:104px;border-radius:11px;overflow:hidden;background:radial-gradient(90% 80% at 50% 62%,#465733 0%,#1d2a19 60%,#111c14 100%);display:grid;place-items:center}
+.fimg img{width:118%;max-width:none;height:auto;transform:translate(2%,4%) scale(1);transition:transform .9s var(--ease);filter:drop-shadow(0 8px 10px rgba(0,0,0,.35))}
+.fname{font:400 20px/1.1 var(--serif);display:block;letter-spacing:-.01em}
+.flat{display:block;font:italic 300 14.5px/1.3 var(--serif);color:var(--champ);margin-top:4px}
+.fmeta{display:block;font:500 12px/1.3 var(--sans);color:rgba(239,232,214,.55);margin-top:8px}
+.farr{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(239,232,214,.2);transition:background .4s,color .4s,transform .6s var(--ease),border-color .4s}
+.farr svg{width:14px;height:14px}
+.fcard:hover{border-color:rgba(214,226,168,.3);transform:translateX(-4px)}
+.fcard:hover .fimg img{transform:translate(-2%,2%) scale(1.08) rotate(-2deg)}
+.fcard:hover .farr{background:var(--ivory);color:var(--bg);border-color:transparent;transform:rotate(-45deg)}
+/* informační pruh */
+.hstrip{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,auto) 1fr;align-items:center;gap:clamp(20px,4vw,64px);margin:0 clamp(16px,4vw,56px);padding:20px 0 26px;border-top:1px solid var(--line)}
+.si{display:flex;align-items:center;gap:14px;color:rgba(239,232,214,.72);font:500 13.5px/1.35 var(--sans)}
+.si b{font:300 32px/1 var(--serif);color:var(--ivory);letter-spacing:-.01em}
+.si svg{width:22px;height:22px;flex:none;color:var(--moss)}
+button.si{background:none;border:0;padding:0;cursor:pointer;text-align:left}
+button.si span{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .5s var(--ease),color .3s}
+button.si:hover{color:var(--ivory)}button.si:hover span{background-size:100% 1px}
+.hscroll{justify-self:end;display:flex;align-items:center;gap:12px;color:rgba(239,232,214,.55);font:500 12px var(--sans);letter-spacing:.08em;text-decoration:none}
+.hscroll i{width:1px;height:36px;background:linear-gradient(rgba(239,232,214,.6),transparent);animation:drip 2.6s var(--ease) infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+/* úvodní choreografie: jeden orchestrovaný nástup */
+.js .hbg{animation:bgIn 2.4s var(--ease) both}
+.js .kick,.js .hintro,.js .hcta,.js .hfeat>*,.js .hstrip,.js .hdr{animation:rise 1.2s var(--ease) both}
+.js .hword span{animation:word 1.6s var(--ease) backwards;animation-delay:.25s}
+.js .kick{animation-delay:.15s}.js .hintro{animation-delay:.7s}.js .hcta{animation-delay:.85s}
+.js .hfeat>*:nth-child(1){animation-delay:1s}.js .hfeat>*:nth-child(2){animation-delay:1.1s}.js .hfeat>*:nth-child(3){animation-delay:1.2s}
+.js .hstrip{animation-delay:1.35s}.js .hdr{animation-delay:.1s}
+@keyframes bgIn{from{opacity:0}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+@keyframes word{from{opacity:0;transform:translateY(.22em);clip-path:inset(0 -5% 100% -5%)}to{opacity:1;transform:none;clip-path:inset(-30% -5% -30% -5%)}}
+/* tablet */
+@media(max-width:1180px){
+  .hgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr auto;padding-top:clamp(110px,15vh,150px)}
+  .hcopy{grid-row:1;align-self:start}
+  .hfeat{grid-column:1/-1;grid-row:3;flex-direction:row;margin-top:0;align-self:end}.hfeat>p{display:none}.hfeat .fcard{flex:1}
+  .hstage-spacer{grid-column:1/-1;grid-row:2;min-height:30vh}
+  .hbg{height:calc(100% - 230px);-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent);mask-image:linear-gradient(180deg,#000 80%,transparent);background-position:55% 100%}
+  .hstrip{grid-template-columns:repeat(3,auto)}.hscroll{display:none}
+}
+/* mobil */
+@media(max-width:720px){
+  .hero{min-height:0}
+  .hgrid{display:flex;flex-direction:column;padding:96px 18px 8px}
+  .hword{font-size:min(30vw,150px);margin-bottom:0}
+  .hstage{position:relative;inset:auto;height:min(92vw,460px);margin:-14vw -18px 0;order:0}
+  .hbg{-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent);mask-image:linear-gradient(180deg,#000 82%,transparent);background-image:url(img/les-hero-m.webp);background-position:62% 100%}
+  .hstage{-webkit-mask-image:linear-gradient(180deg,#000 72%,transparent 99%);mask-image:linear-gradient(180deg,#000 72%,transparent 99%)}
+  .hstage-spacer{display:none}
+  .hcopy{display:contents}
+  .kick{order:-3}.hword{order:-2}.hstage{order:-1}
+  .hintro{order:1;margin-top:6px;margin-bottom:22px;font-size:16px}.hcta{order:2;gap:12px 22px}
+  .htag{position:static;transform:none;order:0;margin:-6px 0 20px;opacity:1;flex-direction:row;align-items:center}.htag::after,.htag::before{display:none}
+  .hposter{left:50%;top:55%;width:78vw}.hload{left:50%;top:60%}
+  .hfeat{order:3;flex-direction:column;margin:34px 0 0;gap:10px;align-self:stretch}
+  .fcard{grid-template-columns:96px minmax(0,1fr) auto;gap:14px;padding:8px 14px 8px 8px}.fimg{height:84px}.fname{font-size:19px}.fmeta{display:none}
+  .hstrip{grid-template-columns:1fr;gap:14px;margin:28px 18px 0;padding:22px 0 30px}
+  .si b{font-size:27px;min-width:30px}
+}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="container-glass" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.05 0.05" numOctaves="1" seed="1" result="turbulence"/><feGaussianBlur in="turbulence" stdDeviation="2" result="blurredNoise"/><feDisplacementMap in="SourceGraphic" in2="blurredNoise" scale="70" xChannelSelector="R" yChannelSelector="B" result="displaced"/><feGaussianBlur in="displaced" stdDeviation="4" result="finalBlur"/><feComposite in="finalBlur" in2="finalBlur" operator="over"/></filter></defs></svg>
+<section class="hero" id="top" aria-labelledby="heroTitle">
+  <div class="hbg" aria-hidden="true"></div>
+  <div class="hgrid">
+    <div class="hcopy">
+      <p class="kick">Coleoptera 4K</p>
+      <h1 class="hword" id="heroTitle"><span>Brouci</span></h1>
+      <p class="hintro">Objevte fascinující svět brouků. Poznejte jejich rozmanitost, jedinečné adaptace a důležitou roli v přírodních ekosystémech.</p>
+      <div class="hcta">
+        <a class="cta lg" href="#druhy"><span class="lg-warp" aria-hidden="true"></span><span class="lg-rim" aria-hidden="true"></span><span>Prozkoumat druhy</span><span class="ar" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span></a>
+        <a class="cta2" href="#druhy" data-sp="rohac" data-view="3d"><span class="ar lg" aria-hidden="true"><span class="lg-warp" aria-hidden="true"></span><span class="lg-rim" aria-hidden="true"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M12 2.8 20 7.4v9.2l-8 4.6-8-4.6V7.4z"/><path d="M4 7.4l8 4.6 8-4.6M12 12v9.2"/></svg></span><span>Objevovat 3D</span></a>
+      </div>
+    </div>
+    <div class="hstage" id="heroStage" aria-hidden="true">
+      <img class="hposter" src="img/rohac.webp" alt="" width="900" height="524" decoding="async">
+      <div class="hload">Připravuji roháče na kmeni<i><b></b></i></div>
+    </div>
+    <div class="hstage-spacer" aria-hidden="true"></div>
+    <a class="htag" id="htag" href="#druhy" data-sp="rohac"><span><b>Roháč obecný</b><i>Lucanus cervus</i><small>Otevřít druh</small></span></a>
+    <aside class="hfeat" aria-label="Vybrané druhy">
+            <a class="fcard" href="#druhy" data-sp="herkules"><span class="fimg"><img src="img/herkules.webp" alt="3D model herkula antilského" width="640" height="359" loading="lazy" decoding="async"></span><span><span class="fname">Herkules antilský</span><span class="flat">Dynastes hercules</span><span class="fmeta">Až 17 cm i s rohem</span></span><span class="farr" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span></a>
+      <a class="fcard" href="#druhy" data-sp="chroust"><span class="fimg"><img src="img/chroust.webp" alt="3D model chrousta obecného" width="640" height="420" loading="lazy" decoding="async"></span><span><span class="fname">Chroust obecný</span><span class="flat">Melolontha melolontha</span><span class="fmeta">Ponravou v půdě 3–4 roky</span></span><span class="farr" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span></a>
+    </aside>
+  </div>
+  <div class="hstrip">
+    <div class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><ellipse cx="12" cy="14" rx="5" ry="6.5"/><path d="M12 7.5v13M9.5 7.6C10 6 11 5.2 12 5.2s2 .8 2.5 2.4M10.6 5.4 9 3M13.4 5.4 15 3"/></svg><b id="nSp">7</b><span>druhů<br>ve sbírce</span></div>
+    <div class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M12 2.8 20 7.4v9.2l-8 4.6-8-4.6V7.4z"/><path d="M4 7.4l8 4.6 8-4.6M12 12v9.2"/></svg><b id="nMd">7</b><span>detailních 3D modelů,<br>u každého druhu</span></div>
+    <button class="si" data-forest type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l6 8h-4l5 6H5l5-6H6z"/><path d="M12 17v4"/></svg><b>4</b><span>nálady ve 3D<br>procházce lesem</span></button>
+    <a class="hscroll" href="#druhy" aria-label="Posunout na sbírku druhů"><i></i>Sbírka</a>
+  </div>
+</section>
+
+<style>
+#ekosystem{box-shadow:0 0 0 100vmax var(--bg2);clip-path:inset(0 -100vmax)}
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:clamp(20px,4vw,64px);max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.sintro{grid-column:1;grid-row:1;min-height:88vh;display:flex;flex-direction:column;justify-content:center;padding:40px 0}
+
+.sintro .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.chs{grid-column:1;grid-row:2}
+.vis{grid-column:2;grid-row:1/3;align-self:start;position:sticky;top:72px;height:calc(100vh - 92px);display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(closest-side,rgba(169,194,126,.07),transparent 70%)}
+.vis svg{width:100%;flex:1 1 0;min-height:0;max-height:640px}
+.vis .btn{flex:none}
+.vis .btn{margin-top:4px}
+.chap{min-height:76vh;display:flex;flex-direction:column;justify-content:center;opacity:.32;transition:opacity .6s}.chap.on{opacity:1}
+.cbody{border-left:1px solid var(--line);padding:4px 0 4px clamp(22px,2.6vw,36px);max-width:56ch}.chap.on .cbody{border-color:var(--moss)}.chap p{color:var(--mute);font-size:16.5px}.chap p b{color:var(--ink);font-weight:600}.chap .cnum{font:300 54px/1 var(--serif);color:var(--champ);margin:0 0 14px;letter-spacing:-.02em}.cnum span{font-size:22px;color:rgba(216,199,158,.5);margin-left:2px}.links{margin-top:4px}.links a{font-weight:600;color:var(--lime);text-underline-offset:4px;text-decoration-thickness:1px}
+.bsvg text{font:500 16px Manrope,sans-serif;fill:#EFE8D6}.bsvg .sm{font-size:13.5px;fill:#AEB8A6;font-weight:500}
+.bsvg .labs line{stroke:rgba(216,199,158,.6);stroke-width:1}.bsvg .labs circle{fill:#D8C79E}
+.bsvg .labs,.bsvg .meta,.bsvg .eco,.bsvg #bt{transition:opacity .7s}
+#sv .labs,#sv .meta,#sv .eco{opacity:0;pointer-events:none}
+#sv.st2 .labs,#sv.st3 .meta,#sv.st4 .eco{opacity:1}
+#sv.st3 #bt,#sv.st4 #bt{opacity:0}
+/* rytina: jen tenké šampaňské linky na tmavém podkladu */
+.bsvg .beetle [fill]:not([fill="none"]),#mini [fill]{fill:#11221A;stroke:#D8C79E;stroke-width:1.3}
+.bsvg .beetle .ely-l path:first-child,.bsvg .beetle .ely-r path:first-child{fill:#142A1F}
+.bsvg .beetle g[fill="none"],#mini path{stroke:#D8C79E}
+.bsvg .beetle g[stroke-width="7"]{stroke-width:2.4}.bsvg .beetle g[stroke-width="4"]{stroke-width:1.5}
+.bsvg .beetle path[fill="none"]{stroke:rgba(216,199,158,.45);stroke-width:1}
+.bsvg .beetle path[stroke^="rgba"]{stroke:rgba(216,199,158,.38);stroke-width:1}
+.bsvg .beetle g[fill="#2a150c"]{stroke:none;fill:#D8C79E}
+.bsvg .beetle circle[r="7"]{fill:#D8C79E;stroke:none}.bsvg .beetle circle[fill="#fff"]{display:none}
+.bsvg .wing path{fill:rgba(214,226,168,.07);stroke:rgba(214,226,168,.55);stroke-width:1}
+#sv .meta ellipse,#sv .meta path[stroke-width="22"]{fill:none;stroke:#D8C79E;stroke-width:1.3}
+#sv .meta path[stroke-width="22"]{stroke-width:16;stroke:rgba(216,199,158,.32)}
+#sv .meta circle[r="10"]{fill:#D8C79E}
+.bsvg .ely-l,.bsvg .ely-r,.bsvg .wing{transform-box:view-box;transform-origin:150px 174px;transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity .7s}
+.bsvg .wing{opacity:0;transform:scale(.45)}
+.bsvg.open .wing{opacity:1;transform:none}.bsvg.open .ely-l{transform:rotate(28deg)}.bsvg.open .ely-r{transform:rotate(-28deg)}
+.wing .vein{fill:none!important;stroke-width:.8}
+.flow{stroke-dasharray:6 12;animation:flow 3s linear infinite}@keyframes flow{to{stroke-dashoffset:-36}}
+@media(max-width:860px){.story{display:block}.sintro{min-height:auto;padding:36px 0 20px}.vis{position:sticky;top:58px;height:42vh;z-index:3;margin:0 -16px;padding:4px 8px;background:var(--bg2);box-shadow:0 18px 24px -12px var(--bg2)}.vis .btn{min-height:40px;margin:2px 0 6px}.chap{min-height:72vh}}
+</style>
+<style>
+.ttl{font-size:clamp(40px,5.4vw,68px);margin-bottom:.2em}
+.shead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 32px}
+.studio{display:grid;grid-template-columns:minmax(250px,.36fr) minmax(0,1fr);grid-template-areas:"list view" "list info";gap:clamp(28px,3vw,44px) clamp(28px,4.4vw,64px);margin-top:clamp(36px,5vw,64px);align-items:start}
+.pills{grid-area:list;position:sticky;top:88px;display:flex;flex-direction:column;border-top:1px solid rgba(239,232,214,.22)}
+.pill{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:baseline;padding:15px 2px 15px 20px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--mute);text-align:left;cursor:pointer;font:inherit;transition:background .3s}
+.pill::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:2px;border-radius:2px;background:var(--lime);transform:scaleY(0);transition:transform .45s var(--ease)}
+.pill b{font:400 21px/1.15 var(--serif);color:rgba(239,232,214,.82);letter-spacing:-.005em;transition:color .3s}
+.pill i{grid-column:1;font:italic 300 15px/1.3 var(--serif);color:var(--champ);opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill small{grid-column:2;grid-row:1;font:500 13px var(--sans);font-variant-numeric:tabular-nums;color:var(--mute);white-space:nowrap}
+.pill em{grid-column:2;grid-row:2;font:500 12px var(--sans);font-style:normal;color:rgba(239,232,214,.42);white-space:nowrap;text-align:right}
+.pill em.m{color:var(--em)}
+.pill:hover{background:rgba(239,232,214,.03)}.pill:hover b{color:var(--ivory)}
+.pill.on::before{transform:scaleY(1)}.pill.on b{color:var(--lime)}.pill.on i{opacity:1}
+.info{grid-area:info}.info h3{font-size:clamp(38px,4vw,52px);font-weight:300;letter-spacing:-.02em;margin-bottom:.08em}
+.icols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 clamp(28px,4vw,56px)}
+.icols p{font-size:15.5px;color:var(--mute);margin:0}
+.st{font:500 13.5px var(--sans);color:var(--champ);padding-left:14px;border-left:1px solid rgba(216,199,158,.45);max-width:22ch;line-height:1.4;margin-top:10px}
+.lat{font:italic 300 17px var(--serif);color:var(--champ);margin:0}
+.ih{display:flex;justify-content:space-between;gap:12px 32px;align-items:flex-start;flex-wrap:wrap;padding-bottom:22px;margin-bottom:6px;border-bottom:1px solid var(--line)}
+.tag{font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid rgba(217,150,90,.35);color:#E7B585}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:18px}.g2 p,.info .note{font-size:15px;color:var(--mute);margin:0}
+.ruler{position:relative;height:14px;border-radius:7px;background:rgba(255,255,255,.07);margin:12px 0 6px}
+.rbar{position:absolute;top:0;bottom:0;min-width:6px;border-radius:7px;background:var(--em)}
+.coin{position:absolute;top:-4px;width:22px;height:22px;margin-left:-11px;border-radius:50%;border:2px solid #d9c27a;background:rgba(217,194,122,.2)}
+.rl{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);gap:8px;margin-bottom:8px}.rl b{color:var(--ink);white-space:nowrap}
+.arl{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:16px 0 0}.arl a{font:600 14.5px var(--sans);color:var(--lime);text-underline-offset:4px;text-decoration-thickness:1px}.arl span{font-size:13px;color:var(--mute)}
+.facts{list-style:none;padding:0;margin:0}.facts li{margin:0;padding:10px 0;font-size:15px;color:var(--mute);border-bottom:1px solid var(--line)}.facts li:first-child{padding-top:0}.facts li:last-child{border:0}
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;position:relative}
+.tl::before{content:"";position:absolute;left:12%;right:12%;top:23px;height:2px;background:rgba(255,255,255,.14)}
+.tlb{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:12px 2px 8px;background:none;border:0;color:var(--mute);cursor:pointer;border-radius:12px;font:inherit}
+.tlb:hover{background:rgba(255,255,255,.04)}
+.tlb .dx{width:22px;height:22px;border-radius:50%;background:var(--bg);border:2px solid var(--moss);position:relative;z-index:1}
+.tlb.on{color:var(--ink)}.tlb.on .dx{background:var(--lime);border-color:var(--lime)}
+.tlb b{font-size:14px}.tlb small{font-size:13px;white-space:nowrap}
+.tld{border-left:1px solid var(--moss);padding:2px 0 2px 14px;font-size:15px;color:var(--mute);margin:10px 0 0}.tld b{color:var(--ink);font-weight:600}
+.viewer{grid-area:view;overflow:hidden;border-radius:18px;border:1px solid var(--line);background:#0a140e}
+.fig3d{position:relative;height:min(68vh,620px);min-height:340px;background:radial-gradient(circle at 50% 40%,#1d2e1f,#0a140e)}
+.fig3d canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;touch-action:none}
+.vcap{position:absolute;left:16px;top:14px;font-size:12.5px;font-weight:500;color:rgba(239,232,214,.8);text-shadow:0 1px 8px rgba(0,0,0,.6);pointer-events:none}
+.vbar{display:flex;flex-wrap:wrap;gap:8px;padding:12px;border-top:1px solid var(--line)}.vbar .btn{min-height:42px;padding:0 14px;font-size:14px}
+.vbar input{display:none}
+.hint{font-size:13px;color:var(--mute);padding:0 14px 14px;margin:0}
+.ph{width:100%;max-height:240px;object-fit:cover;border-radius:14px;margin:14px 0 0;display:block}
+.no3d{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:var(--mute)}
+@media(max-width:900px){.studio{grid-template-columns:minmax(0,1fr);grid-template-areas:"list" "view" "info";row-gap:20px}.pills{position:static;flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:0 16px;scrollbar-width:none;border-top:0;border-bottom:1px solid var(--line)}.pills::-webkit-scrollbar{display:none}.pill{flex:none;width:min(62vw,230px);scroll-snap-align:start;border-bottom:0;border-right:1px solid var(--line);padding:12px 14px 14px 16px}.pill::before{top:auto;left:16px;right:14px;bottom:0;width:auto;height:2px;transform:scaleX(0)}.pill.on::before{transform:scaleX(1)}.pill b{font-size:19px}.fig3d{height:56vh}.icols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.g2{grid-template-columns:1fr}.tlb small{white-space:normal;text-align:center}}
+</style>
+<section id="druhy" class="band">
+  <div class="wrap">
+    <div class="shead"><div>
+    <h2 class="ttl">Sedm brouků zblízka</h2>
+    <p class="lead">Od tropického herkula po slunéčko ze zahrady. Vyber druh v seznamu a otáčej jím prstem nebo myší.</p></div>
+    <button class="btn" data-forest type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l6 8h-4l5 6H5l5-6H6z"/><path d="M12 17v4"/></svg>3D procházka lesem</button></div>
+    <div class="studio">
+      <div class="pills" id="pills" role="tablist" aria-label="Výběr druhu"></div>
+      <div class="viewer">
+        <div class="fig3d" id="v3d"><span class="vcap" id="vcap"></span></div>
+        <div class="vbar">
+          <button class="btn on" id="rotBtn">Auto-rotace</button>
+          <button class="btn" id="openBtn">Otevřít krovky</button>
+          <button class="btn" id="resetBtn">Výchozí pohled</button>
+          <button class="btn" id="clrBtn" hidden>Zpět na model druhu</button>
+        </div>
+        <p class="hint" id="vhint"></p>
+      </div>
+      <article class="info" id="info" aria-live="polite"></article>
+    </div>
+  </div>
+</section>
+
+<section id="ekosystem" class="story" style="background:var(--bg2)">
+  <div class="sintro chap on" data-step="0">
+    <h2 style="font-size:clamp(36px,5vw,60px)">Každý čtvrtý živočich je brouk</h2>
+    <p class="lead">Brouci jsou nejpočetnější řád živočichů na Zemi. Je jich popsáno kolem 400 000 druhů, zhruba každý čtvrtý známý živočich je brouk, a jen u nás žije přes 6 000 druhů. Posouvej stránku dál a kresba vedle ukáže, čím jsou tak úspěšní.</p>
+    <div class="row"><a class="btn pri" href="#druhy">Prohlédnout druhy</a><button class="btn" data-forest type="button">3D procházka lesem</button></div>
+  </div>
+
+  <div class="vis" aria-hidden="false">
+    <svg id="sv" class="bsvg st0" viewBox="0 0 520 460" role="img" aria-label="Ilustrace brouka shora, která se mění podle kapitoly">
+      <defs>
+        <linearGradient id="gE" x1="0" x2="1"><stop offset="0" stop-color="#9a4f2a"/><stop offset=".5" stop-color="#55251a"/><stop offset="1" stop-color="#1e0d07"/></linearGradient>
+        <linearGradient id="gE2" x1="1" x2="0"><stop offset="0" stop-color="#9a4f2a"/><stop offset=".5" stop-color="#55251a"/><stop offset="1" stop-color="#1e0d07"/></linearGradient>
+        <radialGradient id="gP" cx=".4" cy=".35"><stop offset="0" stop-color="#5e301b"/><stop offset="1" stop-color="#170a05"/></radialGradient>
+        <g id="mini"><ellipse cx="0" cy="10" rx="24" ry="34" fill="#7a3b22"/><line x1="0" y1="-22" x2="0" y2="44" stroke="#1e0d07" stroke-width="2"/><ellipse cx="0" cy="-28" rx="19" ry="11" fill="#2a140b"/><ellipse cx="0" cy="-43" rx="11" ry="8" fill="#24110a"/><path d="M-6,-49 L-12,-62 M6,-49 L12,-62" stroke="#24110a" stroke-width="3" stroke-linecap="round"/></g>
+      </defs>
+      <svg id="bt" x="110" y="20" width="300" height="420" overflow="visible">
+        <g class="beetle">
+          <g fill="none" stroke="#2a150c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M120,140 L82,122 L62,80"/><path d="M180,140 L218,122 L238,80"/>
+            <path d="M114,190 L68,198 L40,242"/><path d="M186,190 L232,198 L260,242"/>
+            <path d="M118,236 L72,276 L56,340"/><path d="M182,236 L228,276 L244,340"/>
+          </g>
+          <g fill="none" stroke="#2a150c" stroke-width="4" stroke-linecap="round"><path d="M138,76 C122,52 104,44 98,24"/><path d="M162,76 C178,52 196,44 202,24"/></g>
+          <g fill="#2a150c"><ellipse cx="97" cy="21" rx="7" ry="10" transform="rotate(-25 97 21)"/><ellipse cx="203" cy="21" rx="7" ry="10" transform="rotate(25 203 21)"/></g>
+          <g class="wing wl"><path d="M150,178 C92,172 22,222 12,330 C44,318 96,282 150,218 Z"/><path class="vein" d="M150,190 C100,200 50,250 24,318 M150,204 C110,226 70,262 48,300"/></g>
+          <g class="wing wr"><path d="M150,178 C208,172 278,222 288,330 C256,318 204,282 150,218 Z"/><path class="vein" d="M150,190 C200,200 250,250 276,318 M150,204 C190,226 230,262 252,300"/></g>
+          <ellipse cx="150" cy="262" rx="52" ry="90" fill="#3a1d10"/>
+          <path d="M104,230 Q150,242 196,230 M100,262 Q150,276 200,262 M104,294 Q150,308 196,294 M114,324 Q150,336 186,324" stroke="#22100a" stroke-width="2" fill="none"/>
+          <g class="ely-l"><path d="M150,172 C112,170 94,195 94,240 C94,305 118,348 150,356 Z" fill="url(#gE)" stroke="#120804" stroke-width="2"/><path d="M128,190 C112,214 110,260 122,300" stroke="rgba(255,235,210,.35)" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+          <g class="ely-r"><path d="M150,172 C188,170 206,195 206,240 C206,305 182,348 150,356 Z" fill="url(#gE2)" stroke="#120804" stroke-width="2"/><path d="M172,190 C188,214 190,260 178,300" stroke="rgba(255,235,210,.18)" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+          <path d="M106,128 C106,110 124,104 150,104 C176,104 194,110 194,128 C194,158 178,172 150,172 C122,172 106,158 106,128Z" fill="url(#gP)" stroke="#120804" stroke-width="2"/>
+          <path d="M126,118 C136,112 150,111 160,113" stroke="rgba(255,235,210,.3)" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <g fill="none" stroke="#6b2d16" stroke-width="7" stroke-linecap="round"><path d="M136,72 C124,54 126,40 140,30"/><path d="M164,72 C176,54 174,40 160,30"/></g>
+          <ellipse cx="150" cy="88" rx="32" ry="22" fill="#24110a" stroke="#120804" stroke-width="2"/>
+          <circle cx="122" cy="84" r="7" fill="#0b0b0b"/><circle cx="178" cy="84" r="7" fill="#0b0b0b"/>
+          <circle cx="120" cy="82" r="2" fill="#fff" opacity=".7"/><circle cx="176" cy="82" r="2" fill="#fff" opacity=".7"/>
+        </g>
+      </svg>
+      <g class="labs">
+        <line x1="96" y1="41" x2="200" y2="41"/><circle cx="203" cy="41" r="3"/><text x="16" y="47">Tykadla</text>
+        <line x1="112" y1="104" x2="226" y2="104"/><circle cx="229" cy="104" r="3"/><text x="16" y="110">Složené oko</text>
+        <line x1="84" y1="280" x2="214" y2="280"/><circle cx="217" cy="280" r="3"/><text x="16" y="286">Krovky</text>
+        <line x1="90" y1="360" x2="162" y2="360"/><circle cx="165" cy="360" r="3"/><text x="16" y="366">6 nohou</text>
+        <line x1="290" y1="66" x2="408" y2="66"/><circle cx="287" cy="66" r="3"/><text x="414" y="72">Kusadla</text>
+        <line x1="300" y1="112" x2="408" y2="112"/><circle cx="297" cy="112" r="3"/><text x="414" y="118">Hlava</text>
+        <line x1="310" y1="158" x2="408" y2="158"/><circle cx="307" cy="158" r="3"/><text x="414" y="164">Štít – hruď</text>
+        <line x1="296" y1="340" x2="408" y2="340"/><circle cx="293" cy="340" r="3"/><text x="414" y="346">Zadeček</text>
+      </g>
+      <g class="meta">
+        <circle class="flow" cx="260" cy="230" r="150" fill="none" stroke="#7C9460" stroke-width="2"/>
+        <g fill="none" stroke="#7C9460" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M-6,-7 L5,0 L-6,7" transform="translate(366,124) rotate(45)"/><path d="M-6,-7 L5,0 L-6,7" transform="translate(366,336) rotate(135)"/>
+          <path d="M-6,-7 L5,0 L-6,7" transform="translate(154,336) rotate(225)"/><path d="M-6,-7 L5,0 L-6,7" transform="translate(154,124) rotate(315)"/>
+        </g>
+        <g fill="#f4ead2" stroke="#c9b892" stroke-width="2"><ellipse cx="246" cy="82" rx="9" ry="13"/><ellipse cx="266" cy="74" rx="9" ry="13"/><ellipse cx="272" cy="94" rx="9" ry="13"/></g>
+        <text x="260" y="40" text-anchor="middle">Vajíčko</text>
+        <path d="M436,206 C468,214 470,256 440,262 C420,266 402,252 404,232" fill="none" stroke="#f0e2c0" stroke-width="22" stroke-linecap="round"/>
+        <path d="M424,214 l6,12 M446,226 l-12,6 M452,246 l-14,-2 M432,256 l-6,-12" stroke="#c9b892" stroke-width="2"/>
+        <circle cx="434" cy="204" r="10" fill="#8a4a22"/>
+        <text x="436" y="300" text-anchor="middle">Larva</text>
+        <ellipse cx="260" cy="380" rx="24" ry="36" fill="#e3c487" stroke="#a88a4e" stroke-width="2" transform="rotate(90 260 380)"/>
+        <path d="M232,372 Q260,364 288,372 M232,388 Q260,396 288,388 M246,368 L246,392 M262,366 L262,394" stroke="#a88a4e" stroke-width="2" fill="none"/>
+        <text x="260" y="438" text-anchor="middle">Kukla</text>
+        <use href="#mini" transform="translate(100,224)"/>
+        <text x="100" y="300" text-anchor="middle">Dospělec</text>
+        <text x="260" y="226" text-anchor="middle" style="font:400 24px Newsreader,Georgia,serif">Proměna dokonalá</text>
+        <text x="260" y="252" text-anchor="middle" class="sm">4 stádia, kukla přestaví celé tělo</text>
+      </g>
+      <g class="eco">
+        <g stroke="#7C9460" stroke-width="2" class="flow"><line x1="260" y1="230" x2="130" y2="110"/><line x1="260" y1="230" x2="390" y2="110"/><line x1="260" y1="230" x2="390" y2="350"/><line x1="260" y1="230" x2="130" y2="350"/></g>
+        <g fill="#0C1A13" stroke="#7C9460" stroke-width="2"><circle cx="130" cy="110" r="62"/><circle cx="390" cy="110" r="62"/><circle cx="390" cy="350" r="62"/><circle cx="130" cy="350" r="62"/></g>
+        <use href="#mini" transform="translate(260,232) scale(1.2)"/>
+        <text x="130" y="108" text-anchor="middle">Rozkladači</text><text x="130" y="130" text-anchor="middle" class="sm">dřevo, trus, listí</text>
+        <text x="390" y="108" text-anchor="middle">Opylovači</text><text x="390" y="130" text-anchor="middle" class="sm">květy, pyl</text>
+        <text x="390" y="348" text-anchor="middle">Predátoři</text><text x="390" y="370" text-anchor="middle" class="sm">mšice, plži</text>
+        <text x="130" y="348" text-anchor="middle">Potrava</text><text x="130" y="370" text-anchor="middle" class="sm">ptáci, ježci</text>
+      </g>
+    </svg>
+    <button class="btn" id="elyBtn">Otevřít krovky</button>
+  </div>
+
+  <div class="chs">
+    <div class="chap" data-step="1"><div class="cbody">
+      <p class="cnum" aria-label="Kapitola 1 ze 4">1<span>/4</span></p><h2>Krovky a blanitá křídla</h2>
+      <p>Odborný název <b>Coleoptera</b> znamená „pochvokřídlí“. První pár křídel se u brouků proměnil v tvrdé <b>krovky</b>, které jako pouzdro chrání jemná <b>blanitá křídla</b> a měkký zadeček.</p>
+      <p>Před vzletem brouk krovky zvedne a blanitá křídla, složená pod nimi jako origami, rozloží. Ve vzduchu pracují hlavně zadní křídla, krovky pomáhají se stabilitou.</p>
+    </div></div>
+    <div class="chap" data-step="2"><div class="cbody">
+      <p class="cnum" aria-label="Kapitola 2 ze 4">2<span>/4</span></p><h2>Stavba těla</h2>
+      <p>Tělo brouka má tři části. Na <b>hlavě</b> jsou tykadla, složené oči a kusadla. Z <b>hrudi</b> kryté štítem vyrůstají tři páry nohou a obě dvojice křídel. V <b>zadečku</b> je trávení a dýchací otvory.</p>
+      <p>Brouk nemá kosti. Oporu mu dává <b>vnější kostra</b> z chitinu, lehká, a přitom pevná jako brnění.</p>
+    </div></div>
+    <div class="chap" data-step="3"><div class="cbody">
+      <p class="cnum" aria-label="Kapitola 3 ze 4">3<span>/4</span></p><h2>Proměna dokonalá</h2>
+      <p>Z <b>vajíčka</b> se líhne <b>larva</b>, která vůbec nevypadá jako rodič. Jen jí a roste, a protože ji krunýř nepustí, několikrát se svléká.</p>
+      <p>Pak se zakuklí. V <b>kukle</b> se celé tělo přestaví a ven vyleze hotový <b>dospělec</b>, který už neroste. Larva roháče žije v dřevě 3–5 let, dospělec jen pár týdnů.</p>
+    </div></div>
+    <div class="chap" data-step="4"><div class="cbody">
+      <p class="cnum" aria-label="Kapitola 4 ze 4">4<span>/4</span></p><h2>Význam v ekosystému</h2>
+      <p>Bez brouků by les zarostl mrtvým dřevem a trusem. <b>Rozkladači</b> vracejí živiny do půdy, <b>opylovači</b> navštěvují květy, <b>predátoři</b> jako slunéčka a střevlíci hlídají mšice a plže. Sami jsou <b>potravou</b> pro ptáky, ježky a netopýry.</p>
+      <p>Chceš vědět víc? Tady jsou ověřené české zdroje:</p>
+      <p class="links"><a href="https://www.biolib.cz/cz/taxon/id1/" target="_blank" rel="noopener">BioLib.cz</a>, <a href="https://www.aopk.gov.cz/" target="_blank" rel="noopener">AOPK ČR</a> a <a href="https://www.nm.cz/" target="_blank" rel="noopener">Národní muzeum</a>.</p>
+    </div></div>
+  </div>
+</section>
+
+
+
+<style>
+.exp{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);margin-top:clamp(28px,4vw,48px);align-items:center}
+.an{background:radial-gradient(closest-side,rgba(169,194,126,.08),transparent 75%)}.an svg{width:100%;height:auto;display:block;max-height:560px}
+.hs{cursor:pointer;outline:none}.hs .c{r:7px;fill:#EFE8D6;stroke:#0C1A13;stroke-width:3;transition:fill .3s}.hs:hover .c{fill:#D6E2A8}.hs.on .c{fill:#D6E2A8}.hs:focus-visible .c{stroke:#D6E2A8;stroke-width:3}
+.hs .ring{fill:none;stroke:#D6E2A8;stroke-width:1.5;opacity:0;transform-box:fill-box;transform-origin:center}
+.hs.on .ring{opacity:1;transform:scale(1.9)}
+.ad h3{font-size:clamp(32px,3.4vw,44px);font-weight:300;letter-spacing:-.015em;margin-bottom:.3em}.ad>p{color:var(--mute);min-height:6.6em;max-width:48ch}
+.parts{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:24px;border-top:1px solid var(--line)}
+.part{width:100%;display:flex;align-items:center;gap:10px;min-height:46px;padding:0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--mute);font:500 15px var(--sans);text-align:left;cursor:pointer;transition:color .25s}
+.part::before{content:"";width:7px;height:7px;border-radius:50%;border:1px solid currentColor;flex:none}
+.part:hover{color:var(--ivory)}.part.on{color:var(--lime)}.part.on::before{background:currentColor}
+.qhead{margin-top:clamp(72px,9vw,120px);padding-top:clamp(36px,5vw,56px);border-top:1px solid rgba(239,232,214,.22);max-width:900px}
+.qhead h2{font-size:clamp(30px,3.4vw,44px);margin:0 0 .3em}.qhead p{color:var(--mute);margin:0;max-width:52ch}
+.quiz{margin-top:clamp(24px,3vw,36px);max-width:900px}
+.qtop{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--mute);margin-bottom:10px;font-variant-numeric:tabular-nums}
+.qbar{height:2px;background:rgba(239,232,214,.12);overflow:hidden;margin-bottom:28px}.qbar i{display:block;height:100%;width:0;background:var(--lime);transition:width .5s var(--ease)}
+.quiz h3{font-size:clamp(26px,3vw,36px);font-weight:300;letter-spacing:-.01em;max-width:30ch}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;margin:20px 0 18px;border-top:1px solid var(--line)}
+.opt{display:flex;align-items:center;gap:14px;min-height:58px;text-align:left;padding:10px 4px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:500 16px var(--sans);cursor:pointer;transition:color .25s,background .25s}
+.opt::before{content:attr(data-l);flex:none;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(239,232,214,.28);font:400 15px/1 var(--serif);color:var(--champ);transition:inherit}
+.opt:hover:not(:disabled){background:rgba(239,232,214,.03)}.opt:hover:not(:disabled)::before{border-color:var(--lime);color:var(--lime)}.opt:disabled{cursor:default;color:var(--mute)}
+.opt.ok{color:var(--ink)}.opt.ok::before{content:"✓";background:var(--lime);border-color:var(--lime);color:var(--bg);font-family:var(--sans)}
+.opt.bad{color:#E9A48F}.opt.bad::before{content:"✕";border-color:#C97A62;color:#E9A48F;font-family:var(--sans)}
+.fb{min-height:1.6em;color:var(--mute)}.fb b{color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.txt{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);font:16px Manrope,sans-serif;flex:1 1 200px;max-width:320px}
+.badge img{width:min(340px,100%);display:block;margin:16px 0 8px;border-radius:50%}
+@media(max-width:900px){.exp{grid-template-columns:1fr}}
+@media(max-width:560px){.opts,.parts{grid-template-columns:1fr}.ad>p{min-height:0}}
+</style>
+<section id="zajimavosti" class="band">
+  <div class="wrap">
+    <h2>Z čeho se skládá brouk</h2>
+    <p class="lead">Klikni na bod na těle nebo na název v seznamu a přečti si, k čemu ta část slouží.</p>
+    <div class="exp">
+      <div class="an"><svg id="anat" class="bsvg open" viewBox="0 0 520 450" role="img" aria-label="Anatomie brouka s rozevřenými krovkami"></svg></div>
+      <div class="ad" id="adet" aria-live="polite"></div>
+    </div>
+    <div class="qhead"><h2>Kvíz pro badatele</h2><p>Osm otázek z celé stránky. Za šest správných odpovědí dostaneš odznak Mistr entomolog.</p></div>
+    <div class="quiz" id="quiz" aria-live="polite"></div>
+  </div>
+</section>
+
+<style>
+#forest{position:fixed;inset:0;z-index:100;background:#050a08;overflow:hidden}#forest[hidden]{display:none}
+#fc{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}#fc:active{cursor:grabbing}
+#forest::before{content:"";position:absolute;left:0;right:0;top:0;height:140px;z-index:1;pointer-events:none;background:linear-gradient(rgba(5,10,8,.62),transparent)}
+.fbar{position:absolute;left:0;right:0;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:16px clamp(16px,3vw,32px)}
+.fbar h3{font:300 22px var(--serif);margin:0 auto 0 0;letter-spacing:-.01em}
+.fm{display:flex;flex-wrap:wrap;gap:4px}.fbar .btn{min-height:40px;padding:0 14px;font-size:14px;background:rgba(8,18,13,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.fbar .btn.on{background:rgba(214,226,168,.16)}
+.fpanel{position:absolute;left:clamp(16px,3vw,32px);bottom:clamp(16px,3vw,32px);z-index:2;width:min(400px,calc(100% - 32px));padding:22px 24px 14px;border-radius:16px;background:rgba(8,16,12,.62);border:1px solid rgba(239,232,214,.12);backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2)}
+.fpanel h3{font-size:30px;font-weight:300;letter-spacing:-.015em;margin-bottom:.15em}.fpanel p{font-size:15px;color:var(--mute);margin:.5em 0}.fpanel .lat{margin:0 0 .4em;color:var(--champ)}
+.fpanel .row{margin-top:14px}.fpanel .btn{min-height:42px;font-size:14px}
+.fstep{font:300 40px/1 var(--serif)!important;color:var(--champ)!important;margin:0 0 10px!important}.fstep span{font-size:18px;opacity:.55}
+.fhint{font-size:13.5px!important;color:rgba(239,232,214,.6)!important}
+.fnav{display:flex;align-items:center;gap:6px;margin-top:14px;padding-top:10px;border-top:1px solid rgba(239,232,214,.1)}
+.fnav .ib{width:38px;height:38px}.fnav .ib:disabled{opacity:.3;cursor:default}
+.ftrack{flex:1;display:flex;align-items:center;gap:4px;list-style:none;margin:0;padding:0}.ftrack li{flex:1}
+.ftrack button{display:block;width:100%;height:22px;border:0;padding:0;background:none;cursor:pointer;position:relative}
+.ftrack button::after{content:"";position:absolute;left:0;right:0;top:10px;height:2px;border-radius:2px;background:rgba(239,232,214,.2);transition:background .3s}
+.ftrack button.w::after{height:2px;background:rgba(239,232,214,.32)}.ftrack button.on::after{background:var(--lime);top:9px;height:4px}
+.fhsl{position:absolute;inset:0;z-index:1;pointer-events:none}
+.fhs{position:absolute;left:0;top:0;margin:-22px 0 0 -22px;display:flex;align-items:center;gap:10px;min-height:44px;padding:0;border:0;background:none;color:var(--ivory);font:600 13.5px var(--sans);cursor:pointer;opacity:0;transition:opacity .4s;pointer-events:none;text-shadow:0 1px 10px rgba(0,0,0,.8)}
+.fhs i{width:44px;height:44px;border-radius:50%;position:relative;flex:none}
+.fhs i::before{content:"";position:absolute;inset:16px;border-radius:50%;background:var(--lime);box-shadow:0 0 14px 3px rgba(214,226,168,.65)}
+.fhs i::after{content:"";position:absolute;inset:6px;border-radius:50%;border:1px solid rgba(214,226,168,.7);animation:fhs 2.4s ease-out infinite}
+@keyframes fhs{from{transform:scale(.6);opacity:1}to{transform:scale(1.5);opacity:0}}
+.fhs span{opacity:0;transform:translateX(-4px);transition:opacity .3s,transform .3s}.fhs:hover span,.fhs:focus-visible span{opacity:1;transform:none}
+.fload{position:absolute;inset:0;display:grid;place-items:center;margin:0;color:var(--mute);font:italic 300 20px var(--serif);z-index:3;background:#050a08}
+@media(max-width:640px){.fbar{gap:6px;padding:10px 12px}.fbar h3{font-size:18px}.fm{order:5;flex-basis:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.fm::-webkit-scrollbar{display:none}.fm .btn{flex:none}.fbar .btn{min-height:36px;padding:0 11px;font-size:13px;white-space:nowrap}.fbar .snd .t{display:none}
+  .fpanel{left:10px;right:10px;bottom:10px;width:auto;padding:16px 16px 10px}.fpanel h3{font-size:24px}.fpanel p{font-size:14px}.fstep{font-size:30px!important}.fpanel .row{margin-top:10px}}
+</style>
+<div id="forest" hidden role="dialog" aria-modal="true" aria-label="3D procházka lesem">
+  <canvas id="fc" aria-label="Lesní scéna s brouky. Posouvej kolečkem, šipkami nebo tažením."></canvas>
+  <div class="fhsl" id="fhs"></div>
+  <div class="fbar">
+    <h3>3D procházka lesem</h3>
+    <div class="fm" id="fmodes">
+      <button class="btn" data-m="mist">Ranní opar</button><button class="btn on" data-m="golden">Zlatá hodinka</button><button class="btn" data-m="rain">Deštivý les</button><button class="btn" data-m="night">Měsíční noc</button>
+    </div>
+    <button class="btn snd" aria-label="Zvuky lesa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 010 7M19 5a10 10 0 010 14"/></svg><span class="t">Zvuky lesa</span></button>
+    <button class="btn" id="closeForest" aria-label="Zavřít les">Zavřít</button>
+  </div>
+  <div class="fpanel" aria-live="polite"><div id="fpanel"></div>
+    <div class="fnav"><button class="ib" id="fprev" type="button" aria-label="Předchozí zastavení"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><ol class="ftrack" id="ftrack" aria-label="Zastavení na cestě"></ol><button class="ib" id="fnext" type="button" aria-label="Další zastavení"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
+  <p class="fload" id="fload">Načítám les…</p>
+</div>
+</div>
+
+<style>
+/* ---------- o projektu ---------- */
+.about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,6vw,96px);align-items:start;border-top:1px solid var(--line);padding-top:clamp(40px,6vw,72px)}
+.about h2{margin-bottom:.3em}
+.about .lead{font-size:18px}
+.adl{margin:0;display:grid;gap:0}
+.adl div{display:grid;grid-template-columns:minmax(120px,.45fr) 1fr;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.adl dt{font:italic 300 17px/1.35 var(--serif);color:var(--champ)}.adl dd{margin:0;color:var(--mute);font-size:15px}
+.adl a{color:var(--ivory)}
+@media(max-width:860px){.about{grid-template-columns:1fr}.adl div{grid-template-columns:1fr;gap:4px}}
+/* ---------- hledání ---------- */
+.srch{position:fixed;inset:0;z-index:120;display:flex;justify-content:center;align-items:flex-start;padding:clamp(70px,14vh,160px) 16px 24px;background:rgba(6,13,9,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);animation:fade .3s both}
+@keyframes fade{from{opacity:0}}
+.spanel{width:min(680px,100%);max-height:100%;display:flex;flex-direction:column;background:#0E1D15;border:1px solid var(--line);border-radius:18px;box-shadow:0 40px 80px rgba(0,0,0,.5);overflow:hidden}
+.sbox{display:flex;align-items:center;gap:12px;padding:10px 10px 10px 22px;border-bottom:1px solid var(--line)}
+.sbox>svg{width:20px;height:20px;color:var(--champ);flex:none}
+.sbox input{flex:1;height:52px;border:0;background:none;color:var(--ivory);font:300 23px var(--serif);outline:none}
+.sbox input::placeholder{color:rgba(239,232,214,.38)}
+.sbox input::-webkit-search-cancel-button{display:none}
+.sres{list-style:none;margin:0;padding:8px;overflow:auto}
+.sres li{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 16px;padding:12px 14px;border-radius:10px;cursor:pointer}
+.sres li[aria-selected="true"]{background:rgba(239,232,214,.07)}
+.sres b{font:400 18px/1.2 var(--serif)}.sres i{font:italic 300 14.5px var(--serif);color:var(--champ);margin-left:8px}
+.sres small{grid-column:1;color:var(--mute);font-size:13px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.sres em{grid-column:2;grid-row:1/3;font:600 11px var(--sans);letter-spacing:.06em;color:rgba(239,232,214,.5);font-style:normal}
+.sres mark{background:none;color:var(--lime)}
+.sempty{padding:22px 22px 26px;color:var(--mute);margin:0}
+.sfoot{display:flex;gap:18px;padding:10px 22px;border-top:1px solid var(--line);font-size:12px;color:rgba(239,232,214,.45)}
+.sfoot kbd{font:600 11px var(--sans);padding:2px 6px;border:1px solid var(--line);border-radius:5px;margin-right:4px}
+@media(max-width:560px){.sfoot{display:none}.sbox input{font-size:20px}}
+footer .fl{font:400 20px var(--serif);color:var(--ivory)}
+</style>
+<section id="o-projektu" class="band" style="padding-top:0">
+  <div class="wrap about">
+    <div>
+      <h2>O projektu</h2>
+      <p class="lead">Coleoptera 4K je česká vzdělávací expozice o broucích. Sedm druhů od tropického herkula po slunéčko ze zahrady si můžete otáčet ve 3D, projít se s nimi lesem, prohlédnout si anatomii a vyzkoušet kvíz.</p>
+      <div class="row"><a class="btn pri" href="#druhy">Prozkoumat druhy</a><button class="btn" data-forest type="button">3D procházka lesem</button></div>
+    </div>
+    <dl class="adl">
+      <div><dt>3D modely</dt><dd>Všech <span id="mdList">sedm druhů</span> má detailní model vytvořený pomocí Meshy AI. Stejné modely najdete i ve 3D procházce lesem.</dd></div>
+      <div><dt>Zdroje</dt><dd>Texty vycházejí z ověřených českých zdrojů: <a href="https://www.biolib.cz/" target="_blank" rel="noopener">BioLib.cz</a>, <a href="https://www.aopk.gov.cz/" target="_blank" rel="noopener">AOPK ČR</a> a <a href="https://www.nm.cz/" target="_blank" rel="noopener">Národní muzeum</a>.</dd></div>
+      <div><dt>Ovládání</dt><dd>Modelem otáčíte tažením, přibližujete kolečkem nebo dvěma prsty. Hledání otevře klávesa /.</dd></div>
+      <div><dt>Technika</dt><dd>Jeden soubor HTML a Three.js uložené přímo u webu, bez závislosti na CDN.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<div class="srch" id="srch" hidden role="dialog" aria-modal="true" aria-label="Hledat na webu">
+  <div class="spanel">
+    <div class="sbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+      <input id="sq" type="search" placeholder="Hledat druh, část těla nebo téma" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="sres" aria-autocomplete="list">
+      <button class="ib" id="sclose" aria-label="Zavřít hledání"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <ul class="sres" id="sres" role="listbox" aria-label="Výsledky hledání"></ul>
+    <div class="sfoot"><span><kbd>↑</kbd><kbd>↓</kbd>výběr</span><span><kbd>Enter</kbd>otevřít</span><span><kbd>Esc</kbd>zavřít</span></div>
+  </div>
+</div>
+
+<style>
+footer{border-top:1px solid var(--line);padding:32px max(5vw,16px);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+</style>
+<footer><div class="wrap"><span class="fl">Brouci <span style="font:600 10px var(--sans);letter-spacing:.24em;color:var(--champ);margin-left:8px">COLEOPTERA 4K</span></span><span>Vzdělávací projekt o broucích. Zdroje: <a href="https://www.biolib.cz/" target="_blank" rel="noopener">BioLib.cz</a>, <a href="https://www.aopk.gov.cz/" target="_blank" rel="noopener">AOPK ČR</a>, <a href="https://www.nm.cz/" target="_blank" rel="noopener">Národní muzeum</a></span></div></footer>
+
+<script src="vendor/three/build/three.min.js"></script>
+<script src="vendor/three/examples/js/controls/OrbitControls.js"></script>
+<script src="vendor/three/examples/js/loaders/GLTFLoader.js"></script>
+<script src="vendor/three/examples/js/libs/meshopt_decoder.js"></script>
+<script src="vendor/three/examples/js/environments/RoomEnvironment.js"></script>
+<script src="vendor/three/examples/js/shaders/CopyShader.js"></script>
+<script src="vendor/three/examples/js/shaders/BokehShader.js"></script>
+<script src="vendor/three/examples/js/postprocessing/Pass.js"></script>
+<script src="vendor/three/examples/js/postprocessing/MaskPass.js"></script>
+<script src="vendor/three/examples/js/postprocessing/EffectComposer.js"></script>
+<script src="vendor/three/examples/js/postprocessing/RenderPass.js"></script>
+<script src="vendor/three/examples/js/postprocessing/ShaderPass.js"></script>
+<script src="vendor/three/examples/js/postprocessing/BokehPass.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const STN=['Vajíčko','Larva','Kukla','Dospělec'];
+const HAB={bark:'Kůra starého stromu',leaf:'List',moss:'Lesní mech',flower:'Květ',water:'Hladina tůně'};
+const SP=[
+{id:'herkules',model:'models/herkules.glb',look:'jungle',fx:'tint',credit:'Model vytvořen pomocí Meshy AI.',cz:'Herkules antilský',lat:'Dynastes hercules',ar:'https://arvr.google.com/scene-viewer/web?file=https://storage.googleapis.com/ar-answers-in-search-models/static/insects/hercules_beetle/model.glb&amp;title=Herkules+antilsk%C3%BD&amp;sound=https://storage.googleapis.com/ar-answers-in-search-models/static/insects/hercules_beetle/sound.mp3&amp;initial_scale=2',mm:[50,175],status:'Tropický druh, v Evropě nežije',hab:'bark',
+ where:'Vlhké horské pralesy Malých Antil, například na Guadeloupe a Dominice.',
+ diet:'Dospělci sají šťávu z popadaného kvasícího ovoce. Larvy žerou trouchnivé dřevo.',
+ facts:['Samci patří k nejdelším broukům světa, i s rohem měří až 17 cm.','Barva krovek se mění s vlhkostí: v suchu jsou olivově žluté, ve vlhku ztmavnou.','Dva rohy fungují jako kleště, kterými samec zvedá a odhazuje soupeře.'],
+ st:[['asi 1 měsíc','Vajíčka jsou uložena v tlejícím dřevě.'],['1–2 roky','Obří larva může vážit přes 100 gramů.'],['1–2 měsíce','Kukla leží v komůrce z dřevní drti.'],['3–6 měsíců','Dospělci jsou aktivní hlavně v noci.']],
+ m:{c:'#c2a85c',c2:'#8f7a3a',pat:'dots',pron:'#0b0a08',belly:'#0b0a08',metal:.1,rough:.25,w:.7,h:.5,l:1.05,pw:.62,ph:.4,pl:.5,hw:.32,hh:.2,hl:.28,ant:'lam',ex:'horns',legs:1.1,wings:1}},
+{id:'rohac',model:'models/rohac_lite.glb',modelHQ:'models/rohac_hq.glb',look:'oak',fx:'gloss',credit:'Model vytvořen pomocí Meshy AI.',cz:'Roháč obecný',lat:'Lucanus cervus',mm:[25,85],status:'Silně ohrožený, chráněný',hab:'bark',
+ where:'Staré doubravy, parky a aleje se starými duby. Larvy žijí v trouchnivějících pařezech a kořenech.',
+ diet:'Dospělci olizují mízu z poraněných stromů a šťávu přezrálého ovoce. Larvy jedí rozkládající se dřevo.',
+ facts:['Samci používají obří kusadla jako paroží: v souboji se snaží soka převrátit na záda.','Patří k největším broukům Evropy, samec měří i s kusadly až 8,5 cm.','Dospělec žije jen několik letních týdnů, jeho larva ale roste i 5 let.'],
+ st:[['2–4 týdny','Samice klade vajíčka do země u starých dubových pařezů.'],['3–5 let','Bílá ponrava v trouchnivém dřevě doroste až kolem 10 cm.'],['6–8 týdnů','Kuklí se na podzim v komůrce z hlíny; dospělec v ní přečká zimu.'],['4–8 týdnů','Za teplých večerů v červnu a červenci létá a hledá partnera.']],
+ m:{c:'#6a3018',c2:'#2a1008',pron:'#1d0e08',belly:'#1a0d07',metal:.15,rough:.3,w:.62,h:.36,l:1,pw:.6,ph:.28,pl:.42,hw:.55,hh:.2,hl:.3,ant:'elbow',ex:'stag',legs:1.05,wings:1}},
+{id:'slunecko',model:'models/slunecko_lite.glb',modelHQ:'models/slunecko_hq.glb',look:'meadow',fx:'gloss',credit:'Model vytvořen pomocí Meshy AI.',cz:'Slunéčko sedmitečné',lat:'Coccinella septempunctata',mm:[5,8],status:'Hojný druh',hab:'leaf',
+ where:'Louky, zahrady, pole i okraje lesů – všude, kde jsou mšice.',
+ diet:'Larvy i dospělci loví mšice; jedna larva jich za svůj vývoj spořádá stovky.',
+ facts:['Červená barva varuje: při ohrožení vyloučí z kloubů nohou hořkou žlutou tekutinu.','Přezimuje v hloučcích pod kůrou, ve spadaném listí nebo v trávě.','Zahradníkům slouží jako přirozená ochrana proti mšicím.'],
+ st:[['3–5 dní','Žlutá vajíčka ve shlucích na listech poblíž kolonie mšic.'],['2–3 týdny','Tmavá ostnitá larva s oranžovými skvrnami je nenasytný lovec.'],['asi 1 týden','Oranžovočerná kukla je přichycená na listu.'],['do 1 roku','Přezimuje a na jaře klade vajíčka.']],
+ m:{c:'#d81e14',c2:'#a8120c',pat:'spots7',pron:'#111',belly:'#111',metal:.05,rough:.18,w:.78,h:.62,l:.82,pw:.5,ph:.32,pl:.3,hw:.28,hh:.16,hl:.18,ant:'lam',ex:'ladypron',legs:.8,wings:1}},
+{id:'chroust',model:'models/chroust_lite.glb',modelHQ:'models/chroust_hq.glb',look:'studio',fx:'satin',credit:'Model vytvořen pomocí Meshy AI.',cz:'Chroust obecný',lat:'Melolontha melolontha',mm:[20,30],status:'Běžný druh',hab:'leaf',
+ where:'Listnaté lesy a jejich okraje, sady, parky i zahrady. Larvy žijí v půdě luk a polí.',
+ diet:'Dospělci okusují listy dubů, buků, javorů a ovocných stromů. Larvy (ponravy) žerou kořeny rostlin.',
+ facts:['Samec má na tykadlech vějířek ze sedmi lupínků, samice jen ze šesti. Vějířkem cítí vůni partnerky i čerstvých listů.','Před vzletem „počítá“: několikrát pumpuje zadečkem, aby naplnil vzdušnice vzduchem.','Dřív se v chroustích letech objevoval ve velkých rojích a lidé ho sbírali po tunách jako škůdce.'],
+ st:[['4–6 týdnů','Samice zahrabe vajíčka do půdy, obvykle několik desítek.'],['3–4 roky','Bílá ponrava ve tvaru písmene C okusuje kořeny a doroste až 6 cm.'],['4–6 týdnů','Kuklí se v létě v půdě; dospělec v ní přezimuje a vylézá až na jaře.'],['4–7 týdnů','V dubnu a květnu za soumraku létá ke korunám stromů.']],
+ m:{c:'#7a4a22',c2:'#5a3418',ribs:5,pron:'#1c1410',belly:'#2a2018',legC:'#4a3018',metal:0,rough:.5,cc:.3,w:.56,h:.38,l:1.05,pw:.5,ph:.3,pl:.36,hw:.3,hh:.18,hl:.22,ant:'lam',fan:1,ex:'chroust',legs:1,wings:1}},
+{id:'svetluska',model:'models/svetluska_lite.glb',modelHQ:'models/svetluska_hq.glb',look:'oak',fx:'satin',glow:1,credit:'Model vytvořen pomocí Meshy AI.',cz:'Světluška větší',lat:'Lampyris noctiluca',mm:[10,20],status:'Ubývající druh',hab:'bark',
+ where:'Vlhčí louky, okraje lesů, zahrady a meze s vyšší vegetací.',
+ diet:'Larvy loví plže, které ochromí jedovatým kousnutím. Dospělci už nepřijímají potravu.',
+ facts:['Bezkřídlá samice vypadá jako larva a v noci svítí zelenožlutým světlem, aby přilákala samce. Model ukazuje okřídleného samce.','Světlo vzniká chemickou reakcí látky luciferinu a téměř nehřeje.','Umělé osvětlení světluškám vadí, protože přehluší jejich signály.'],
+ st:[['4–6 týdnů','Vajíčka slabě světélkují.'],['1–3 roky','Tmavá larva se svítícími tečkami loví plže.'],['1–2 týdny','Kuklí se na zemi pod listím.'],['1–3 týdny','V červnu a červenci se jen rozmnožuje, nejí.']],
+ m:{c:'#5a4632',c2:'#3a2c20',margin:'#b49a6a',ribs:4,pron:'#b8a070',belly:'#4a3a28',metal:0,rough:.6,cc:.3,w:.46,h:.2,l:1.05,pw:.5,ph:.14,pl:.5,hw:.2,hh:.12,hl:.16,ant:'fil',ex:'glow',legs:.9,wings:1}},
+{id:'tesarik',model:'models/tesarik_lite.glb',modelHQ:'models/tesarik_hq.glb',look:'oak',fx:'satin',fit:4.4,credit:'Model vytvořen pomocí Meshy AI.',cz:'Tesařík alpský',lat:'Rosalia alpina',mm:[15,38],status:'Kriticky ohrožený, Natura 2000',hab:'bark',
+ where:'Staré prosluněné bučiny; u nás hlavně v Beskydech a Bílých Karpatech.',
+ diet:'Dospělci olizují mízu a pyl, larvy se živí odumírajícím bukovým dřevem.',
+ facts:['Šedomodré krovky s černými skvrnami z něj dělají jednoho z nejkrásnějších evropských brouků.','Tykadla s černými chomáčky chlupů bývají delší než celé tělo.','Ohrožuje ho odklízení starých a mrtvých buků z lesa.'],
+ st:[['2–3 týdny','Samice klade vajíčka do štěrbin kůry odumírajících buků.'],['2–4 roky','Larva vrtá chodby ve dřevě.'],['2–3 týdny','Kuklí se těsně pod povrchem dřeva.'],['2–4 týdny','V červenci a srpnu sedá na prosluněných kmenech.']],
+ m:{c:'#6f94bd',c2:'#557aa6',pat:'bands',pron:'#6a8fb8',antC:'#5f84ad',belly:'#2a3550',metal:0,rough:.55,cc:.2,w:.42,h:.26,l:1.1,pw:.36,ph:.2,pl:.34,hw:.26,hh:.16,hl:.24,ant:'long',ex:'pronspot',legs:1.25,wings:1}},
+{id:'zlatohlavek',model:'models/zlatohlavek_lite.glb',modelHQ:'models/zlatohlavek_hq.glb',look:'meadow',fx:'gloss',credit:'Model vytvořen pomocí Meshy AI.',cz:'Zlatohlávek zlatý',lat:'Cetonia aurata',mm:[14,20],status:'Běžný druh',hab:'leaf',
+ where:'Zahrady, louky, sady a lesní okraje s kvetoucími keři.',
+ diet:'Dospělci jedí pyl, nektar a okvětní lístky růží, bezu nebo hlohu. Larvy žerou tlející rostlinné zbytky.',
+ facts:['Létá se zavřenými krovkami, blanitá křídla vysouvá bočními výřezy.','Zelený kovový lesk nevzniká barvivem, ale lomem světla ve struktuře krovek.','Jeho larvy v kompostu jsou užitečné. Poznáš je podle toho, že lezou po zádech.'],
+ st:[['asi 2 týdny','Do kompostu nebo trouchnivého dřeva.'],['1–2 roky','Tlustá ponrava rozkládá kompost a tlející dřevo.'],['3–4 týdny','Kuklí se v kokonu z hlíny a trusu.'],['několik měsíců','Od jara do podzimu ho najdeš na květech.']],
+ m:{c:'#3ab04f',c2:'#1f7a3a',pat:'flecks',pron:'#35a24a',belly:'#3a7a2a',metal:.9,rough:.22,w:.6,h:.36,l:.92,pw:.56,ph:.28,pl:.4,hw:.26,hh:.16,hl:.26,ant:'lam',legs:.95,wings:1}},
+
+];
+let cur=0,stg=3;const photos={},custom={},REAL={},LOADING={};
+
+/* ---------- scrollytelling ---------- */
+const sv=$('#sv');let manual=false;
+const setSt=s=>{sv.setAttribute('class','bsvg st'+s+((s==='1'||manual)&&s!=='3'&&s!=='4'?' open':''));$('#elyBtn').hidden=(s==='3'||s==='4');$('#elyBtn').textContent=sv.classList.contains('open')?'Zavřít krovky':'Otevřít krovky'};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;manual=false;$$('.chap').forEach(c=>c.classList.toggle('on',c===e.target));setSt(e.target.dataset.step)}),{rootMargin:'-40% 0px -50% 0px'});
+$$('[data-step]').forEach(c=>io.observe(c));
+$('#elyBtn').onclick=()=>{sv.classList.toggle('open');manual=sv.classList.contains('open');$('#elyBtn').textContent=manual?'Zavřít krovky':'Otevřít krovky'};
+
+/* ---------- species info ---------- */
+const pills=$('#pills'),info=$('#info');
+pills.innerHTML=SP.map((s,i)=>`<button class="pill" role="tab" data-i="${i}" aria-controls="info"><b>${s.cz}</b><small>${s.mm[0]}–${s.mm[1]} mm</small><i>${s.lat}</i>${s.model?'':'<em>Ilustrace</em>'}</button>`).join('');
+function renderInfo(){
+  const s=SP[cur];[...pills.children].forEach((p,i)=>{p.classList.toggle('on',i===cur);p.setAttribute('aria-selected',i===cur);p.tabIndex=i===cur?0:-1});
+  const ap=pills.children[cur];if(ap&&pills.scrollWidth>pills.clientWidth+2)pills.scrollTo({left:pills.scrollLeft+ap.getBoundingClientRect().left-pills.getBoundingClientRect().left-16,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  const L=v=>(v/180*100).toFixed(2)+'%';
+  info.innerHTML=`<div class="ih"><div><h3>${s.cz}</h3><p class="lat">${s.lat}</p>
+  ${s.ar?`<p class="arl"><a href="${s.ar}" target="_blank" rel="noopener">Zobrazit v rozšířené realitě</a><span>Model od Googlu, otevře se v novém okně a funguje hlavně na mobilu.</span></p>`:''}</div><p class="st">${s.status}</p></div>
+  ${photos[s.id]?`<img class="ph" src="${photos[s.id]}" alt="Fotografie: ${s.cz}">`:''}
+  <div class="icols"><div>
+  <h4>Kde bydlí</h4><p>${s.where}</p>
+  <h4>Potrava</h4><p>${s.diet}</p>
+  <h4>Velikost</h4><div class="ruler"><div class="rbar" style="left:${L(s.mm[0])};width:${L(s.mm[1]-s.mm[0])}"></div><div class="coin" style="left:${L(20)}" title="Mince 1 Kč, průměr 20 mm"></div></div>
+  <div class="rl"><span>0</span><b>${s.mm[0]}–${s.mm[1]} mm</b><span>18 cm</span></div>
+  <p class="note">Pruh ukazuje délku dospělců, kroužek je mince 1 Kč (20 mm).</p>
+  </div><div>
+  <h4>Zajímavosti</h4><ul class="facts">${s.facts.map(f=>`<li>${f}</li>`).join('')}</ul>
+  <h4>Proměna dokonalá</h4><div class="tl">${s.st.map((x,i)=>`<button class="tlb${i===stg?' on':''}" data-s="${i}" aria-pressed="${i===stg}"><span class="dx"></span><b>${STN[i]}</b><small>${x[0]}</small></button>`).join('')}</div>
+  <p class="tld"><b>${STN[stg]}, ${s.st[stg][0]}.</b> ${s.st[stg][1]}</p>
+  </div></div>`;
+}
+pills.onclick=e=>{const b=e.target.closest('.pill');if(!b)return;select(+b.dataset.i)};
+pills.onkeydown=e=>{const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(!d)return;e.preventDefault();const n=(cur+d+SP.length)%SP.length;select(n);pills.children[n].focus();pills.children[n].scrollIntoView({block:'nearest',inline:'nearest'})};
+info.onclick=e=>{const b=e.target.closest('.tlb');if(!b)return;stg=+b.dataset.s;renderInfo()};
+function select(i){cur=i;stg=3;renderInfo();if(window.S)S.show()}
+renderInfo();
+const phIn=$('#phIn');if(phIn)phIn.onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{photos[SP[cur].id]=r.result;renderInfo()};r.readAsDataURL(f);e.target.value=''};
+
+/* ---------- anatomy ---------- */
+const AN=[
+['Tykadla',98,24,'Tykadla jsou hlavní „nos“ brouka. Nesou tisíce smyslových buněk, kterými cítí potravu, partnera i vlhkost. Jejich tvar – vláknitý, paličkovitý nebo lupenitý – pomáhá při určování druhů.'],
+['Složené oči',122,84,'Každé oko se skládá ze stovek až tisíců drobných oček. Brouk vidí mozaikovitý obraz, ale skvěle zachytí i nepatrný pohyb.'],
+['Kusadla',172,46,'Kusadla koušou, drtí a stříhají potravu. U samců roháče přerostla v obří „parohy“, které slouží k soubojům.'],
+['Štít',150,140,'Štít je zesílená horní část předohrudi. Chrání svaly předních nohou; u herkula z něj vyrůstá dlouhý roh.'],
+['Krovky',84,238,'Krovky jsou přeměněný první pár křídel. Tvrdé jako pancíř chrání blanitá křídla a zadeček. Při letu stojí rozevřené a pomáhají se stabilitou.'],
+['Blanitá křídla',30,298,'Druhý pár křídel je tenký a průsvitný, zpevněný žilkami. V klidu leží složený pod krovkami, při vzletu se rozloží během zlomku sekundy.'],
+['Zadeček',150,292,'V zadečku je trávení a rozmnožovací orgány. Po stranách má drobné dýchací otvory, kterými vzduch proudí do celého těla trubicemi zvanými vzdušnice.'],
+['Nohy',238,82,'Tři páry článkovaných nohou vyrůstají z hrudi. Končí chodidly s drápky a lepivými chloupky, takže se brouk udrží na kůře i na hladkém listu. Chroust má přední nohy uzpůsobené i k hrabání v půdě.']];
+const anat=$('#anat'),bt=$('#bt').cloneNode(true);bt.removeAttribute('id');
+bt.insertAdjacentHTML('beforeend',AN.map((a,i)=>`<g class="hs" data-i="${i}" tabindex="0" role="button" aria-label="${a[0]}"><circle class="ring" cx="${a[1]}" cy="${a[2]}" r="11"/><circle class="c" cx="${a[1]}" cy="${a[2]}" r="11"/></g>`).join(''));
+anat.appendChild(bt);
+let ai=0;const adet=$('#adet');
+function renderAn(){$$('.hs').forEach((h,i)=>h.classList.toggle('on',i===ai));adet.innerHTML=`<h3>${AN[ai][0]}</h3><p>${AN[ai][3]}</p><ul class="parts">${AN.map((a,i)=>`<li><button class="part${i===ai?' on':''}" data-a="${i}" aria-pressed="${i===ai}">${a[0]}</button></li>`).join('')}</ul>`}
+anat.addEventListener('click',e=>{const h=e.target.closest('.hs');if(h){ai=+h.dataset.i;renderAn()}});
+anat.addEventListener('keydown',e=>{const h=e.target.closest('.hs');if(h&&(e.key==='Enter'||e.key===' ')){e.preventDefault();ai=+h.dataset.i;renderAn()}});
+adet.onclick=e=>{const b=e.target.closest('[data-a]');if(b){ai=+b.dataset.a;renderAn()}};
+renderAn();
+
+/* ---------- quiz ---------- */
+const Q=[
+['Jak se jmenují tvrdá přední křídla brouků?',['Krovky','Blanitá křídla','Štít','Tykadla'],0,'Krovky jsou přeměněný první pár křídel a chrání blanitá křídla i zadeček.'],
+['Které stádium NEPATŘÍ do proměny dokonalé?',['Vajíčko','Nymfa','Kukla','Larva'],1,'Nymfa patří k proměně nedokonalé, například u kobylek. Brouci mají vajíčko, larvu, kuklu a dospělce.'],
+['Jak dlouho se může v trouchnivém dřevě vyvíjet larva roháče obecného?',['Dva týdny','Jedno léto','3 až 5 let','Přes 20 let'],2,'Larva roháče roste v rozkládajícím se dřevě 3–5 let, dospělec pak žije jen několik týdnů.'],
+['Čím se živí slunéčko sedmitečné?',['Listy kopřiv','Mšicemi','Dřevem','Trusem'],1,'Larvy i dospělci loví mšice, proto je slunéčko vítaný pomocník na zahradě.'],
+['Jak dlouho žije chroust obecný v půdě jako ponrava?',['Jen pár dní','Asi měsíc','3 až 4 roky','Přes 30 let'],2,'Ponrava chrousta okusuje kořeny 3–4 roky. Proto se hromadné chroustí roky opakují zhruba po 3–4 letech.'],
+['Proč světlušky svítí?',['Aby se zahřály','Aby se našli samci a samice','Aby odpudily déšť','Odrážejí měsíční světlo'],1,'Světélkování slouží k námluvám. Je to studené světlo, které vzniká chemickou reakcí.'],
+['Čím je zvláštní let zlatohlávka zlatého?',['Létá pozpátku','Létá se zavřenými krovkami','Vůbec nelétá','Létá jen v noci'],1,'Blanitá křídla vysouvá bočními výřezy krovek, které nechává zavřené.'],
+['Kolik nohou má každý dospělý brouk?',['Čtyři','Šest','Osm','Deset'],1,'Brouci jsou hmyz, a hmyz má tři páry nohou vyrůstající z hrudi.']];
+let qi=0,score=0;const qz=$('#quiz');
+function rq(){
+  if(qi>=Q.length)return rEnd();
+  const q=Q[qi];
+  qz.innerHTML=`<div class="qtop"><span>Otázka ${qi+1} z ${Q.length}</span><span>Skóre: ${score}</span></div><div class="qbar"><i style="width:${qi/Q.length*100}%"></i></div>
+  <h3>${q[0]}</h3><div class="opts">${q[1].map((o,i)=>`<button class="opt" data-o="${i}" data-l="${'ABCD'[i]}">${o}</button>`).join('')}</div><p class="fb" id="fb"></p><div class="row" id="qnext"></div>`;
+}
+function rEnd(){
+  const master=score>=6;
+  qz.innerHTML=`<div class="qbar"><i style="width:100%"></i></div><h3>Máš ${score} z ${Q.length} správně.</h3>
+  <p class="fb">${master?'Výborně, to je výsledek opravdového znalce brouků.':'Pěkný začátek. Pro odznak Mistr entomolog potřebuješ aspoň 6 bodů, ale i tak si můžeš vytvořit odznak průzkumníka.'}</p>
+  <div class="row"><input class="txt" id="nm" placeholder="Tvoje jméno na odznak" maxlength="28" aria-label="Jméno na odznak"><button class="btn pri" id="mk">Vytvořit odznak</button><button class="btn" id="again">Zkusit znovu</button></div><div class="badge" id="badge"></div>`;
+}
+qz.onclick=e=>{
+  const o=e.target.closest('.opt');
+  if(o&&!o.disabled){const q=Q[qi],k=+o.dataset.o;$$('.opt').forEach((b,i)=>{b.disabled=true;if(i===q[2])b.classList.add('ok')});
+    if(k===q[2])score++;else o.classList.add('bad');
+    $('#fb').innerHTML=`<b>${k===q[2]?'Správně!':'Tentokrát ne.'}</b> ${q[3]}`;
+    $('#qnext').innerHTML=`<button class="btn pri" id="nx">${qi===Q.length-1?'Zobrazit výsledek':'Další otázka'}</button>`;$('#nx').focus();return}
+  if(e.target.id==='nx'){qi++;rq();return}
+  if(e.target.id==='again'){qi=0;score=0;rq();return}
+  if(e.target.id==='mk')badge();
+};
+function badge(){
+  const name=($('#nm').value||'').trim()||'Bezejmenný badatel',master=score>=6,c=document.createElement('canvas');c.width=c.height=640;const g=c.getContext('2d');
+  const gr=g.createLinearGradient(0,0,640,640);gr.addColorStop(0,master?'#F4A261':'#52B788');gr.addColorStop(1,master?'#b9652e':'#2D6A4F');
+  g.fillStyle=gr;g.beginPath();g.arc(320,320,316,0,7);g.fill();
+  g.fillStyle='#0E1A14';g.beginPath();g.arc(320,320,282,0,7);g.fill();
+  g.strokeStyle=master?'#F4A261':'#52B788';g.lineWidth=3;g.setLineDash([4,10]);g.beginPath();g.arc(320,320,262,0,7);g.stroke();g.setLineDash([]);
+  g.save();g.translate(320,230);g.fillStyle='#2a140b';g.beginPath();g.ellipse(0,-58,30,19,0,0,7);g.fill();g.strokeStyle='#6b2d16';g.lineWidth=8;g.lineCap='round';
+  g.beginPath();g.moveTo(-10,-74);g.quadraticCurveTo(-30,-110,-8,-124);g.moveTo(10,-74);g.quadraticCurveTo(30,-110,8,-124);g.stroke();
+  const eg=g.createLinearGradient(-50,0,50,0);eg.addColorStop(0,'#9a4f2a');eg.addColorStop(1,'#3a170b');g.fillStyle=eg;g.beginPath();g.ellipse(0,20,48,66,0,0,7);g.fill();
+  g.strokeStyle='#120804';g.lineWidth=3;g.beginPath();g.moveTo(0,-44);g.lineTo(0,86);g.stroke();
+  g.fillStyle='#24110a';g.beginPath();g.ellipse(0,-28,40,22,0,0,7);g.fill();g.restore();
+  g.textAlign='center';g.fillStyle='#F1F5F2';g.font='500 44px Newsreader, Georgia, serif';g.fillText(master?'Mistr entomolog':'Průzkumník lesa',320,388);
+  g.font='600 30px Manrope, sans-serif';g.fillStyle=master?'#F4A261':'#52B788';g.fillText(name.slice(0,28),320,436);
+  g.font='500 22px Manrope, sans-serif';g.fillStyle='#b4c7bb';g.fillText(score+' z '+Q.length+' správných odpovědí',320,478);
+  g.fillText('Coleoptera 4K, '+new Date().toLocaleDateString('cs-CZ'),320,512);
+  $('#badge').innerHTML=`<img alt="Odznak ${master?'Mistr entomolog':'Průzkumník lesa'} pro ${esc(name)}" src="${c.toDataURL('image/png')}"><p class="fb">Odznak si ulož: podrž na něm prst, nebo na něj klikni pravým tlačítkem a vyber Uložit obrázek.</p>`;
+}
+(document.fonts?document.fonts.ready:Promise.resolve()).then(rq);
+
+/* ---------- forest sound synthesizer ---------- */
+const A={c:null,on:false,mode:'golden',birds:0};
+const AL={mist:{w:.35,r:0,c:0,b:.6},golden:{w:.25,r:0,c:0,b:1},rain:{w:.5,r:.32,c:0,b:.1},night:{w:.16,r:0,c:.05,b:0}};
+function aInit(){
+  const c=new (window.AudioContext||window.webkitAudioContext)();A.c=c;const out=c.createGain();out.gain.value=0;out.connect(c.destination);A.out=out;
+  const n=c.sampleRate*3,bb=c.createBuffer(1,n,c.sampleRate),wb=c.createBuffer(1,n,c.sampleRate),b=bb.getChannelData(0),w=wb.getChannelData(0);let l=0;
+  for(let i=0;i<n;i++){const r=Math.random()*2-1;w[i]=r;l=(l+.02*r)/1.02;b[i]=l*3.5}
+  const src=buf=>{const s=c.createBufferSource();s.buffer=buf;s.loop=true;s.start();return s};
+  const wf=c.createBiquadFilter();wf.type='lowpass';wf.frequency.value=420;A.wg=c.createGain();A.wg.gain.value=0;src(bb).connect(wf).connect(A.wg).connect(out);
+  const lfo=c.createOscillator();lfo.frequency.value=.08;A.lg=c.createGain();A.lg.gain.value=0;lfo.connect(A.lg).connect(A.wg.gain);lfo.start();
+  const lfo2=c.createOscillator();lfo2.frequency.value=.05;const l2=c.createGain();l2.gain.value=200;lfo2.connect(l2).connect(wf.frequency);lfo2.start();
+  const rf=c.createBiquadFilter();rf.type='highpass';rf.frequency.value=900;const rl=c.createBiquadFilter();rl.type='lowpass';rl.frequency.value=7000;A.rg=c.createGain();A.rg.gain.value=0;src(wb).connect(rf).connect(rl).connect(A.rg).connect(out);
+  const co=c.createOscillator();co.frequency.value=4400;const am=c.createGain();am.gain.value=0;const sq=c.createOscillator();sq.type='square';sq.frequency.value=34;sq.connect(am.gain);
+  A.gate=c.createGain();A.gate.gain.value=0;A.cg=c.createGain();A.cg.gain.value=0;co.connect(am).connect(A.gate).connect(A.cg).connect(out);co.start();sq.start();
+  setInterval(()=>{if(!A.on||AL[A.mode].c<=0)return;const t=c.currentTime+.02;for(let k=0;k<3;k++){A.gate.gain.setValueAtTime(0,t+k*.13);A.gate.gain.linearRampToValueAtTime(1,t+k*.13+.02);A.gate.gain.linearRampToValueAtTime(0,t+k*.13+.09)}},800);
+  const bird=()=>{if(A.on&&A.birds>0){const t=c.currentTime+.05,k=3+Math.floor(Math.random()*4),base=2200+Math.random()*1800,pan=c.createStereoPanner?c.createStereoPanner():null,dest=pan||out;if(pan){pan.pan.value=Math.random()*1.6-.8;pan.connect(out)}
+    for(let i=0;i<k;i++){const o=c.createOscillator(),g=c.createGain(),s=t+i*.16;o.frequency.setValueAtTime(base,s);o.frequency.exponentialRampToValueAtTime(base*(1.3+Math.random()*.5),s+.06);o.frequency.exponentialRampToValueAtTime(base*.9,s+.12);
+      g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(.07*A.birds,s+.02);g.gain.linearRampToValueAtTime(0,s+.13);o.connect(g).connect(dest);o.start(s);o.stop(s+.15)}}
+    setTimeout(bird,1200+Math.random()*3500)};
+  bird();
+}
+function aMode(m){A.mode=m;if(!A.c)return;const L=AL[m],t=A.c.currentTime;A.wg.gain.setTargetAtTime(L.w,t,.8);A.lg.gain.setTargetAtTime(L.w*.5,t,.8);A.rg.gain.setTargetAtTime(L.r,t,.8);A.cg.gain.setTargetAtTime(L.c,t,.8);A.birds=L.b}
+async function aToggle(){
+  try{if(!A.c)aInit();await A.c.resume();A.on=!A.on;A.out.gain.setTargetAtTime(A.on?.9:0,A.c.currentTime,.4);aMode(A.mode)}catch(err){A.on=false}
+  $$('.snd').forEach(b=>{b.classList.toggle('on',A.on);b.setAttribute('aria-pressed',A.on);b.querySelector('.t').textContent=A.on?'Zvuky zapnuté':'Zvuky lesa'});
+}
+$$('.snd').forEach(b=>b.onclick=aToggle);
+
+/* ---------- nová úvodní vrstva: hlavička, menu, navigace, vybrané druhy ---------- */
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+const hdr=$('#hdr'),hero=$('#top'),mnav=$('#mnav'),menuBtn=$('#menuBtn');
+const onScroll=()=>{const y=scrollY;hdr.classList.toggle('solid',y>40);if(!RM.matches&&y<innerHeight*1.2)hero.style.setProperty('--py',(y*.22).toFixed(1)+'px')};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+const setMenu=o=>{mnav.classList.toggle('open',o);document.body.classList.toggle('menu-open',o);menuBtn.setAttribute('aria-expanded',o);menuBtn.setAttribute('aria-label',o?'Zavřít menu':'Otevřít menu')};
+menuBtn.onclick=()=>setMenu(!mnav.classList.contains('open'));
+mnav.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&mnav.classList.contains('open')){setMenu(false);menuBtn.focus()}});
+/* zvýraznění aktuální sekce v navigaci */
+const navMap=$$('.mnav a').map(a=>[a,$(a.getAttribute('href'))]);
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)navMap.forEach(([a,s])=>{if(s===e.target)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}),{rootMargin:'-45% 0px -50% 0px'});
+navMap.forEach(([a,s])=>{if(s)spy.observe(s)});
+/* jemná paralaxa pozadí podle myši */
+if(matchMedia('(pointer:fine)').matches&&!RM.matches){let raf=0;hero.addEventListener('pointermove',e=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const r=hero.getBoundingClientRect();hero.style.setProperty('--mx',(((e.clientX-r.left)/r.width-.5)*-10).toFixed(1)+'px');window.HP={x:(e.clientX-r.left)/r.width*2-1,y:(e.clientY-r.top)/r.height*2-1}})})}
+/* skutečné počty z dat */
+$('#nSp').textContent=SP.length;$('#nMd').textContent=SP.filter(s=>s.model).length;{const il=$('#nIl');if(il)il.textContent=SP.filter(s=>!s.model).length}
+/* otevření druhu z úvodu, hledání i odkazu #druh-… */
+const spIdx=id=>SP.findIndex(s=>s.id===id);
+function openSpecies(i,view){if(i<0)return;select(i);const t=view==='3d'&&innerWidth>900?$('.viewer'):$('#druhy');t.scrollIntoView({behavior:RM.matches?'auto':'smooth',block:view==='3d'?'center':'start'});history.replaceState(null,'','#druh-'+SP[i].id)}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-sp]');if(!a)return;e.preventDefault();openSpecies(spIdx(a.dataset.sp),a.dataset.view)});
+const fromHash=()=>{const m=location.hash.match(/^#druh-([a-z]+)/);if(m&&spIdx(m[1])>=0)setTimeout(()=>openSpecies(spIdx(m[1])),60)};fromHash();addEventListener('hashchange',fromHash);
+
+/* ---------- hledání ---------- */
+const srch=$('#srch'),sq=$('#sq'),sres=$('#sres');let sItems=[],sAct=0,sBack=null;
+const fold=t=>String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const go=sel=>()=>{const el=$(sel);if(el)el.scrollIntoView({behavior:RM.matches?'auto':'smooth',block:'start'})};
+const SIDX=[
+  ...SP.map((s,i)=>({t:s.cz,l:s.lat,k:'Druh',d:s.where,x:[s.status,s.where,s.diet,...s.facts].join(' '),run:()=>openSpecies(i)})),
+  ...$$('.chap').map(c=>({t:c.querySelector('h2').textContent,k:'Ekosystém',d:c.querySelector('p:not(.lbl)')?.textContent||'',x:c.textContent,run:()=>c.scrollIntoView({behavior:RM.matches?'auto':'smooth',block:'center'})})),
+  ...AN.map((a,i)=>({t:a[0],k:'Anatomie',d:a[3],x:a[3],run:()=>{ai=i;renderAn();go('#zajimavosti')()}})),
+  {t:'Kvíz s odznakem',k:'Zajímavosti',d:'Osm otázek o broucích a odznak Mistr entomolog.',x:Q.map(q=>q[0]).join(' '),run:go('#quiz')},
+  {t:'3D procházka lesem',k:'Les',d:'Cesta lesem po čtyřech místech se šesti brouky ve 3D a čtyřmi náladami: ranní opar, zlatá hodinka, deštivý les a měsíční noc.',x:'les procházka 3d nálada opar noc déšť zvuky',run:()=>{const b=$('[data-forest]');if(b)b.click()}},
+  {t:'Zvuky lesa',k:'Les',d:'Zapne syntetizované zvuky lesa.',x:'zvuk audio ptáci',run:()=>$('.snd').click()},
+  {t:'O projektu',k:'Projekt',d:'Zdroje, 3D modely a ovládání.',x:'zdroje biolib aopk národní muzeum meshy',run:go('#o-projektu')}];
+SIDX.forEach(o=>{o.ft=fold(o.t+' '+(o.l||''));o.fx=fold(o.x||'')});
+const hl=(t,q)=>{if(!q)return esc(t);const f=fold(t),i=f.indexOf(q.split(' ')[0]);return i<0?esc(t):esc(t.slice(0,i))+'<mark>'+esc(t.slice(i,i+q.split(' ')[0].length))+'</mark>'+esc(t.slice(i+q.split(' ')[0].length))};
+function sRender(){const q=fold(sq.value.trim()).replace(/\s+/g,' '),toks=q?q.split(' '):[];
+  sItems=!q?SIDX.filter(o=>o.k==='Druh'):SIDX.map(o=>{let sc=0;for(const t of toks){if(o.ft.startsWith(t)||o.ft.includes(' '+t))sc+=10;else if(o.ft.includes(t))sc+=6;else if(o.fx.includes(t))sc+=2;else return null}return [sc,o]}).filter(Boolean).sort((a,b)=>b[0]-a[0]).map(a=>a[1]).slice(0,8);
+  sAct=0;sres.innerHTML=sItems.length?sItems.map((o,i)=>`<li id="sr${i}" role="option" aria-selected="${i===0}" data-i="${i}"><span><b>${hl(o.t,q)}</b>${o.l?`<i>${esc(o.l)}</i>`:''}</span><em>${o.k}</em><small>${esc(o.d)}</small></li>`).join(''):'';
+  if(!sItems.length)sres.innerHTML=`<li class="sempty" role="presentation" style="display:block;cursor:default">Pro „${esc(sq.value)}“ nic nemám. Zkuste název druhu, třeba roháč, nebo část těla, třeba krovky.</li>`;
+  sq.setAttribute('aria-activedescendant',sItems.length?'sr0':'')}
+function sMove(d){if(!sItems.length)return;sAct=(sAct+d+sItems.length)%sItems.length;$$('#sres li').forEach((l,i)=>l.setAttribute('aria-selected',i===sAct));sq.setAttribute('aria-activedescendant','sr'+sAct);$('#sr'+sAct).scrollIntoView({block:'nearest'})}
+function sOpen(){sBack=document.activeElement;setMenu(false);srch.hidden=false;document.body.style.overflow='hidden';sq.value='';sRender();sq.focus()}
+function sClose(){srch.hidden=true;document.body.style.overflow='';if(sBack&&sBack.focus)sBack.focus()}
+function sGo(i){const o=sItems[i];if(!o)return;sClose();o.run()}
+$('#searchBtn').onclick=sOpen;$('#sclose').onclick=sClose;sq.oninput=sRender;
+sq.onkeydown=e=>{if(e.key==='ArrowDown'){e.preventDefault();sMove(1)}else if(e.key==='ArrowUp'){e.preventDefault();sMove(-1)}else if(e.key==='Enter'){e.preventDefault();sGo(sAct)}else if(e.key==='Tab'){e.preventDefault();$('#sclose').focus()}};
+$('#sclose').onkeydown=e=>{if(e.key==='Tab'){e.preventDefault();sq.focus()}};
+sres.onclick=e=>{const l=e.target.closest('li[data-i]');if(l)sGo(+l.dataset.i)};
+srch.onclick=e=>{if(e.target===srch)sClose()};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!srch.hidden){sClose();return}
+  if(e.key==='/'&&srch.hidden&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)&&$('#forest').hidden){e.preventDefault();sOpen()}});
+
+/* ---------- 3D ---------- */
+const HAS3D=!!(window.THREE&&THREE.OrbitControls);
+if(!HAS3D){$('#heroStage').classList.add('fail');$('#v3d').insertAdjacentHTML('beforeend','<div class="no3d">3D knihovnu se nepodařilo načíst. Zkontroluj připojení a obnov stránku.</div>');$$('[data-forest]').forEach(b=>b.disabled=true)}
+else{
+if(THREE.ColorManagement)THREE.ColorManagement.legacyMode=false;
+const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+const mat=(col,o={})=>new THREE.MeshPhysicalMaterial(Object.assign({color:col,metalness:.2,roughness:.35,clearcoat:1,clearcoatRoughness:.08},o));
+const ell=(sx,sy,sz,m,seg=32)=>{const me=new THREE.Mesh(new THREE.SphereGeometry(1,seg,Math.round(seg*.7)),m);me.scale.set(sx,sy,sz);me.castShadow=true;return me};
+const tube=(pts,r,m)=>{const me=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),40,r,10,false),m);me.castShadow=true;return me};
+const limb=(a,b,r,m)=>{const d=b.clone().sub(a);const me=new THREE.Mesh(new THREE.CylinderGeometry(r*.75,r,d.length(),10),m);me.position.copy(a).add(b).multiplyScalar(.5);me.quaternion.setFromUnitVectors(V(0,1,0),d.normalize());me.castShadow=true;return me};
+const ctex=(c,rep)=>{const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=4;if(rep){t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rep[0],rep[1])}return t};
+function elyTex(p,side){
+  const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');
+  const X=a=>side>0?256*(1-a):256*a,Y=al=>256*al;
+  const gr=g.createLinearGradient(X(0),0,X(1),0);gr.addColorStop(0,p.c);gr.addColorStop(1,p.c2||p.c);g.fillStyle=gr;g.fillRect(0,0,256,256);
+  const dot=(al,ac,r,col)=>{g.fillStyle=col;g.beginPath();g.ellipse(X(ac),Y(al),r*256,r*256*1.15,0,0,7);g.fill()};
+  const rnd=(s=>()=>(s=(s*16807)%2147483647)/2147483647)(side>0?7:13);
+  if(p.pat==='spots7'){dot(.06,0,.12,'#111');dot(.32,.55,.13,'#111');dot(.58,.22,.12,'#111');dot(.78,.62,.12,'#111')}
+  if(p.pat==='dots')for(let i=0;i<16;i++)dot(.08+rnd()*.85,.08+rnd()*.85,.03,'#1a1408');
+  if(p.pat==='bands'){dot(.14,.45,.09,'#0c0c10');g.fillStyle='#0c0c10';g.beginPath();g.ellipse(X(.5),Y(.5),78,34,0,0,7);g.fill();dot(.84,.42,.11,'#0c0c10')}
+  if(p.pat==='flecks')for(let i=0;i<12;i++)dot(.5+rnd()*.42,.15+rnd()*.75,.016,'#eef4e4');
+  if(p.ribs){g.lineWidth=3;for(let i=1;i<p.ribs;i++){const x=X(i/p.ribs);g.strokeStyle='rgba(0,0,0,.4)';g.beginPath();g.moveTo(x,0);g.lineTo(x,256);g.stroke();g.strokeStyle='rgba(255,255,255,.12)';g.beginPath();g.moveTo(x+2,0);g.lineTo(x+2,256);g.stroke()}}
+  if(p.margin){g.fillStyle=p.margin;g.fillRect(side>0?0:232,0,24,256)}
+  return ctex(c);
+}
+function barkTex(){
+  const c=document.createElement('canvas');c.width=c.height=512;const g=c.getContext('2d');g.fillStyle='#4b3526';g.fillRect(0,0,512,512);
+  for(let i=0;i<150;i++){const x=Math.random()*512;g.strokeStyle=Math.random()<.55?`rgba(20,12,8,${.3+Math.random()*.4})`:`rgba(130,104,78,${.2+Math.random()*.3})`;g.lineWidth=2+Math.random()*6;g.beginPath();g.moveTo(x,0);for(let y=0;y<=512;y+=32)g.lineTo(x+Math.sin(y*.02+i)*8,y);g.stroke()}
+  for(let i=0;i<30;i++){g.fillStyle=`rgba(70,110,50,${Math.random()*.45})`;g.beginPath();g.arc(Math.random()*512,Math.random()*512,8+Math.random()*30,0,7);g.fill()}
+  return ctex(c,[3,1]);
+}
+function buildBeetle(p){
+  const holder=new THREE.Group(),root=new THREE.Group(),body=new THREE.Group();holder.add(root);root.add(body);
+  const L=p.legs||1,legH=.32*L,cc=p.cc??1;body.position.y=legH;
+  const dark=mat(p.pron,{metalness:p.metal,roughness:p.rough,clearcoat:cc});
+  const belly=mat(p.belly,{metalness:p.metal*.6,roughness:.4,clearcoat:.5});
+  const lm=mat(p.legC||'#17110c',{roughness:.4,clearcoat:.6,metalness:p.metal*.4});
+  const ab=ell(p.w*.9,p.h*.42,p.l*.94,belly);ab.position.y=.02;body.add(ab);
+  const ely=[],wings=[];
+  [1,-1].forEach(s=>{const g=new THREE.SphereGeometry(1,48,32,s>0?Math.PI:1.5*Math.PI,Math.PI/2,.22,Math.PI-.22);g.rotateX(Math.PI/2);g.scale(p.w,p.h,p.l);
+    const m=new THREE.Mesh(g,new THREE.MeshPhysicalMaterial({map:elyTex(p,s),metalness:p.metal,roughness:p.rough,clearcoat:cc,clearcoatRoughness:.06,side:THREE.DoubleSide}));m.castShadow=true;
+    const pv=new THREE.Group();pv.position.set(0,p.h*.85,p.l*.9);m.position.set(0,-p.h*.85,-p.l*.9);pv.add(m);body.add(pv);ely.push({pv,s})});
+  if(p.wings){const sh=new THREE.Shape();sh.moveTo(0,0);sh.bezierCurveTo(.5,-.15,1.6,.1,1.9,.55);sh.bezierCurveTo(1.6,.95,.7,.9,.05,.4);sh.closePath();
+    const wg=new THREE.ShapeGeometry(sh,24);wg.rotateX(-Math.PI/2);wg.scale(p.l*.9,1,p.l*.9);
+    const wm=new THREE.MeshPhysicalMaterial({color:'#dfeaee',transparent:true,opacity:.42,roughness:.15,side:THREE.DoubleSide,depthWrite:false});
+    [1,-1].forEach(s=>{const w=new THREE.Mesh(wg,wm);w.scale.x=s;const pv=new THREE.Group();pv.position.set(s*.04,p.h*.72,p.l*.72);pv.add(w);body.add(pv);wings.push({pv,s})})}
+  const yP=p.h*.28,zP=p.l*.92+p.pl*.55;const pr=ell(p.pw,p.ph,p.pl,dark);pr.position.set(0,yP,zP);body.add(pr);
+  const zH=zP+p.pl*.75+p.hl*.55,yH=p.h*.22;const hd=ell(p.hw,p.hh,p.hl,dark);hd.position.set(0,yH,zH);body.add(hd);
+  const em=mat('#050505',{roughness:.1});
+  [1,-1].forEach(s=>{const e=ell(p.hw*.3,p.hw*.3,p.hw*.3,em,16);e.position.set(s*p.hw*.8,yH+p.hh*.2,zH+p.hl*.1);body.add(e)});
+  const am=mat(p.antC||'#1a120c',{roughness:.45,clearcoat:.4}),tuft=mat('#0a0a0e',{roughness:.9,clearcoat:0});
+  [1,-1].forEach(s=>{const b=V(s*p.hw*.55,yH+p.hh*.4,zH+p.hl*.55);let pts;
+    if(p.ant==='long')pts=[b,V(s*.5,yH+.5,zH+.5),V(s*1.2,yH+.72,zH+.15),V(s*1.75,yH+.62,zH-1),V(s*2.05,yH+.38,zH-2.2)];
+    else if(p.ant==='fil')pts=[b,V(s*.35,yH+.3,zH+.45),V(s*.75,yH+.45,zH+.85),V(s*1.05,yH+.4,zH+1.25)];
+    else if(p.ant==='elbow')pts=[b,V(s*.55,yH+.12,zH+.25),V(s*.78,yH+.2,zH+.58)];
+    else pts=[b,V(s*.3,yH+.15,zH+.3),V(s*.44,yH+.22,zH+.46)];
+    body.add(tube(pts,.022,am));const end=pts[pts.length-1],cv=new THREE.CatmullRomCurve3(pts);
+    if(p.ant==='lam'||p.ant==='elbow')for(let i=0;i<(p.fan?7:3);i++){const k=ell(.09,.024,.07,am,12);k.position.copy(end).add(V(s*.02*i,.035*i-.03,.025*i));k.rotation.z=s*.3;body.add(k)}
+    if(p.ant==='long')for(let i=1;i<=6;i++){const k=ell(.075,.075,.075,tuft,10);k.position.copy(cv.getPoint(i/7));body.add(k)}
+    if(p.ant==='fil')for(let i=1;i<10;i++){const k=ell(.032,.032,.032,am,8);k.position.copy(cv.getPoint(i/10));body.add(k)}});
+  [[zP-p.pl*.2,.9,.9],[p.l*.5,.1,-.1],[p.l*.12,-.5,-1]].forEach(([z,d1,d2],i)=>[1,-1].forEach(s=>{
+    const a=V(s*p.w*.3,-.02,z),k=V(s*(p.w*.95+.18*L),.22*L,z+d1*.35*L),f=V(s*(p.w+.5*L),-legH+.04,z+d2*.6*L),tip=f.clone().add(V(s*.16*L,0,d2>0?.16:-.16)),r=.045;
+    body.add(limb(a,k,r*1.2,lm),limb(k,f,r,lm),limb(f,tip,r*.6,lm));const j=ell(r*1.2,r*1.2,r*1.2,lm,10);j.position.copy(k);body.add(j);
+    if(p.ex==='paddle'&&i===2){const pd=limb(k,f,.05,mat('#5a4420',{roughness:.6,clearcoat:.2}));pd.scale.set(4,1,.5);body.add(pd)}}));
+  if(p.ex==='stag'){const mm=mat('#7a3418',{roughness:.22,metalness:.2});[1,-1].forEach(s=>{const pts=[V(s*p.hw*.5,yH,zH+p.hl*.6),V(s*.62,yH+.12,zH+.7),V(s*.52,yH+.22,zH+1.25),V(s*.14,yH+.18,zH+1.6)];body.add(tube(pts,.065,mm));const q=new THREE.CatmullRomCurve3(pts).getPoint(.55);body.add(limb(q,q.clone().add(V(-s*.25,.06,.05)),.035,mm));const e=ell(.065,.065,.065,mm,10);e.position.copy(pts[3]);body.add(e)})}
+  if(p.ex==='jaws'){const mm=mat('#1a120c');[1,-1].forEach(s=>body.add(tube([V(s*p.hw*.4,yH,zH+p.hl*.7),V(s*.2,yH,zH+p.hl+.12),V(s*.04,yH,zH+p.hl+.2)],.03,mm)))}
+  if(p.ex==='horns'){const hm=mat('#0b0a08',{roughness:.12});
+    body.add(tube([V(0,yP+p.ph*.8,zP-p.pl*.2),V(0,yP+p.ph*1.15,zP+p.pl*.6),V(0,yP+p.ph*1.05,zH+.6),V(0,yP+p.ph*.7,zH+1.5),V(0,yP+p.ph*.3,zH+1.85)],.085,hm));
+    const hp=[V(0,yH+.05,zH+p.hl*.5),V(0,yH+.02,zH+.8),V(0,yH+.25,zH+1.3),V(0,yH+.6,zH+1.45)];body.add(tube(hp,.07,hm));
+    const q=new THREE.CatmullRomCurve3(hp);[.45,.62].forEach(u=>{const o=q.getPoint(u);body.add(limb(o,o.clone().add(V(0,.16,.04)),.03,hm))});
+    const hair=mat('#b0874a',{roughness:.9,clearcoat:0});for(let i=0;i<6;i++){const k=ell(.06,.04,.12,hair,8);k.position.set(0,yP+p.ph*(1.02-i*.05)-.08,zP+p.pl*.6+i*.25);body.add(k)}}
+  if(p.ex==='ladypron')[1,-1].forEach(s=>{const w=ell(.12,.05,.1,mat('#f4f1e8'),12);w.position.set(s*p.pw*.62,yP+p.ph*.7,zP+p.pl*.25);body.add(w)});
+  if(p.ex==='chroust'){const wm=mat('#f2efe6',{roughness:.7,clearcoat:0});[1,-1].forEach(s=>{for(let i=0;i<4;i++){const k=new THREE.Mesh(new THREE.ConeGeometry(.07,.14,3),wm);k.position.set(s*p.w*.86,-.04,-p.l*(.15+i*.17));k.rotation.set(Math.PI/2,0,s*Math.PI/2);body.add(k)}});const pg=new THREE.Mesh(new THREE.ConeGeometry(.12,.45,10),mat(p.belly));pg.rotation.x=-Math.PI/2;pg.position.set(0,.02,-p.l*1.05);body.add(pg)}
+  if(p.ex==='pronspot'){const k=ell(.12,.04,.12,mat('#0c0c10'),12);k.position.set(0,yP+p.ph*.97,zP);body.add(k)}
+  let glow=null;if(p.ex==='glow'){glow=ell(p.w*.55,.06,p.l*.26,new THREE.MeshStandardMaterial({color:'#e6ff8a',emissive:'#c8ff4a',emissiveIntensity:2.2}),16);glow.position.set(0,-p.h*.28,-p.l*.62);body.add(glow)}
+  const box=new THREE.Box3().setFromObject(root),sz=box.getSize(V());root.scale.setScalar(3.2/Math.max(sz.z,sz.x*.7));
+  const b2=new THREE.Box3().setFromObject(root),c=b2.getCenter(V());root.position.set(-c.x,-b2.min.y,-c.z);
+  const setOpen=t=>{ely.forEach(e=>e.pv.rotation.set(t*.45,0,e.s*t*1.0));wings.forEach(w=>{w.pv.scale.set(.1+.9*t,1,.35+.65*t);w.pv.rotation.z=w.s*t*.15;w.pv.position.y=p.h*(.72+.3*t)})};
+  setOpen(0);return{obj:holder,setOpen,glow,open:0};
+}
+function fitModel(o,size=3.2){const box=new THREE.Box3().setFromObject(o),sz=box.getSize(V());o.scale.multiplyScalar(size/Math.max(sz.x,sz.z,sz.y*1.2));const b=new THREE.Box3().setFromObject(o),c=b.getCenter(V());o.position.sub(V(c.x,b.min.y,c.z));o.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true}});const g=new THREE.Group();g.add(o);return g}
+function addGlow(g,s){if(!s.glow)return g;const bx=new THREE.Box3().setFromObject(g),sz=bx.getSize(new THREE.Vector3());
+  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color:'#d6ff6a',transparent:true,opacity:.8,depthWrite:false,blending:THREE.AdditiveBlending}));
+  sp.position.set((bx.min.x+bx.max.x)/2,bx.min.y+sz.y*.3,bx.min.z+sz.z*.1);sp.scale.setScalar(sz.x*.62);g.add(sp);g.userData.gs=sp;return g}
+const glowTex=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d'),r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(.25,'rgba(255,255,255,.7)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)})();
+function mkRenderer(canvas){const r=new THREE.WebGLRenderer({antialias:true,canvas});r.setPixelRatio(Math.min(devicePixelRatio,1.75));r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.05;r.outputEncoding=THREE.sRGBEncoding;return r}
+
+const LOW=matchMedia('(pointer:coarse)').matches||innerWidth<700,TL=new THREE.TextureLoader();
+const tex=(f,rx,ry,srgb)=>{const t=TL.load(f);if(srgb)t.encoding=THREE.sRGBEncoding;t.wrapS=t.wrapT=THREE.MirroredRepeatWrapping;t.repeat.set(rx,ry);t.anisotropy=8;return t};
+const photoBark=(rx,ry)=>tex('textures/bark.jpg',rx,ry,1);
+function bigLog(v,hero,seeded){
+  if(hero&&!seeded){const mr=Math.random;let sd=20261212;Math.random=()=>{sd|=0;sd=sd+0x6D2B79F5|0;let t=Math.imul(sd^sd>>>15,1|sd);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};try{return bigLog(v,'hero',1)}finally{Math.random=mr}}
+  const oak=v==='oak',g=new THREE.Group(),R=5,Lg=30,rx=hero?7:4,ry=hero?4.4:2.4,rnd=(a,b)=>a+Math.random()*(b-a);
+  const geo=new THREE.CylinderGeometry(R,R,Lg,LOW?180:360,LOW?160:320,true);geo.setAttribute('uv2',geo.attributes.uv);
+  const hm=tex('textures/bark_h.jpg',rx,ry);
+  const m=new THREE.MeshStandardMaterial({map:tex('textures/bark.jpg',rx,ry,1),normalMap:tex('textures/bark_n.jpg',rx,ry),normalScale:new THREE.Vector2(1.1,1.1),displacementMap:tex('textures/bark_d.jpg',rx,ry),displacementScale:.28,displacementBias:-.14,aoMap:hm,aoMapIntensity:1.2,roughness:.95,color:oak?'#77736b':'#8a8073'});
+  const log=new THREE.Mesh(geo,m);log.rotation.x=Math.PI/2;log.position.y=-R;log.receiveShadow=true;g.add(log);
+  const onLog=(a,z,o=0)=>V((R+o)*Math.sin(a),-R+(R+o)*Math.cos(a),z),nrm=a=>V(Math.sin(a),Math.cos(a),0);
+  const clumps=[];while(clumps.length<(hero?(LOW?20:34):oak?(LOW?7:11):(LOW?14:22))){const a=hero?rnd(-1,1):rnd(-1.35,1.35),z=hero?rnd(-9,9):rnd(-14,14);if(hero?(Math.abs(a)<.2&&Math.abs(z)<1.9):(Math.abs(a)<.42&&Math.abs(z)<2.8))continue;clumps.push([a,z,hero?rnd(.45,1):rnd(.25,.6)])}
+  const n=hero?(LOW?5000:13000):LOW?1800:4200,bl=new THREE.InstancedMesh(new THREE.ConeGeometry(.012,.13,3),new THREE.MeshStandardMaterial({roughness:.85,envMapIntensity:hero?.4:1}),n);
+  const PF=hero?(LOW?70:140):10,pf=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1,1),new THREE.MeshStandardMaterial({roughness:1,envMapIntensity:hero?.22:1}),clumps.length*PF);
+  const d=new THREE.Object3D(),c=new THREE.Color(),up=V(0,1,0);let k=0;
+  clumps.forEach(([a,z,s],ci)=>{for(let i=0;i<PF;i++){const r0=hero?Math.sqrt(Math.random())*s*.9:0,th=Math.random()*6.28,aa=hero?a+Math.cos(th)*r0/R:a+rnd(-s,s)/R*.7,zz=hero?z+Math.sin(th)*r0:z+rnd(-s,s);d.position.copy(onLog(aa,zz,hero?.01:-.03));d.quaternion.setFromUnitVectors(up,nrm(aa));if(hero){const k=1-r0/s*.5;d.scale.set(rnd(.03,.075)*k,rnd(.025,.06)*k,rnd(.03,.075)*k)}else d.scale.set(rnd(.08,.2),rnd(.03,.07),rnd(.08,.2));d.updateMatrix();pf.setMatrixAt(ci*PF+i,d.matrix);pf.setColorAt(ci*PF+i,hero?c.setHSL(rnd(.19,.26),rnd(.45,.7),rnd(.035,.095)):c.setHSL(rnd(.2,.26),rnd(.5,.7),rnd(.1,.17)))}});
+  for(let i=0;i<n;i++){const [a,z,s]=clumps[i%clumps.length],r0=Math.sqrt(Math.random())*s,th=Math.random()*6.28,aa=a+Math.cos(th)*r0/R,zz=z+Math.sin(th)*r0;
+    d.position.copy(onLog(aa,zz,.02));d.quaternion.setFromUnitVectors(up,nrm(aa).add(V(rnd(-.4,.4),rnd(-.2,.2),rnd(-.4,.4))).normalize());d.scale.setScalar(rnd(.6,1.5)*(1.1-r0/s*.6)*(hero?1.05:1));d.updateMatrix();bl.setMatrixAt(i,d.matrix);bl.setColorAt(i,c.setHSL(rnd(.18,.25),rnd(.55,.8),hero?rnd(.14,.3):rnd(.16,.32)))}
+  bl.castShadow=true;bl.receiveShadow=true;pf.receiveShadow=true;if(hero)pf.castShadow=true;g.add(pf,bl);
+  const chipM=new THREE.MeshStandardMaterial({map:tex('textures/bark.jpg',1,1,1),roughness:.95,color:'#c8b8a4'});
+  for(let i=0;i<(hero?0:LOW?18:36);i++){const a=rnd(-.9,.9),z=rnd(-9,9);if(Math.abs(a)<.3&&Math.abs(z)<2.2)continue;const ch=new THREE.Mesh(new THREE.BoxGeometry(rnd(.06,.22),rnd(.012,.03),rnd(.05,.16)),chipM);ch.position.copy(onLog(a,z,.01));ch.quaternion.setFromUnitVectors(up,nrm(a));ch.rotateY(rnd(0,6.28));ch.rotateX(rnd(-.25,.25));ch.castShadow=true;ch.receiveShadow=true;g.add(ch)}
+  if(oak){const s=new THREE.Shape(),N=40,pts=[];for(let i=0;i<=N;i++){const t=i/N,w=Math.sin(Math.PI*t)**.8*.32*(1+.42*Math.abs(Math.sin(t*Math.PI*4.5)));pts.push([t,w])}
+    s.moveTo(0,0);pts.forEach(([t,w])=>s.lineTo(t,w));for(let i=N;i>=0;i--)s.lineTo(pts[i][0],-pts[i][1]);
+    const lg=new THREE.ShapeGeometry(s,6);lg.rotateX(-Math.PI/2);const pa=lg.attributes.position;for(let i=0;i<pa.count;i++){const x=pa.getX(i),z=pa.getZ(i);pa.setY(i,.06*Math.sin(x*3)+.25*z*z)}lg.computeVertexNormals();
+    const cols=['#4a3418','#5a4020','#3f4a1c','#4d3216','#6a5226'];
+    for(let i=0;i<(hero?(LOW?5:8):LOW?9:16);i++){const a=rnd(-1.1,1.1),z=rnd(-9,9);if(Math.abs(a)<.38&&Math.abs(z)<2.6)continue;const lf=new THREE.Mesh(lg,new THREE.MeshStandardMaterial({color:cols[i%5],roughness:.75,side:THREE.DoubleSide}));
+      lf.position.copy(onLog(a,z,.02));lf.quaternion.setFromUnitVectors(up,nrm(a));lf.rotateY(rnd(0,6.28));lf.scale.setScalar(rnd(.7,1.2));lf.castShadow=true;lf.receiveShadow=true;g.add(lf)}}
+  return g;
+}
+function leafTex(){const c=document.createElement('canvas');c.width=512;c.height=1024;const x=c.getContext('2d');
+  const gr=x.createLinearGradient(0,0,512,0);gr.addColorStop(0,'#1d4a14');gr.addColorStop(.5,'#356f20');gr.addColorStop(1,'#1d4a14');x.fillStyle=gr;x.fillRect(0,0,512,1024);
+  for(let i=0;i<900;i++){x.fillStyle=`rgba(${Math.random()<.6?'15,40,8':'110,160,60'},${Math.random()*.07})`;x.beginPath();x.arc(Math.random()*512,Math.random()*1024,4+Math.random()*26,0,7);x.fill()}
+  x.strokeStyle='rgba(170,205,110,.6)';x.lineWidth=7;x.beginPath();x.moveTo(256,1024);x.lineTo(256,0);x.stroke();
+  x.lineWidth=2.5;x.strokeStyle='rgba(150,195,100,.32)';for(let i=0;i<13;i++){const y=980-i*72;[1,-1].forEach(s=>{x.beginPath();x.moveTo(256,y);x.quadraticCurveTo(256+s*120,y-70,256+s*250,y-150);x.stroke();})}
+  const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=8;return t}
+function bigLeaf(){
+  const g=new THREE.Group(),rnd=(a,b)=>a+Math.random()*(b-a),t=leafTex();
+  const mk=(L,W)=>{const s=new THREE.Shape();s.moveTo(0,-L*.48);s.bezierCurveTo(W*.62,-L*.32,W*.6,L*.25,0,L*.52);s.bezierCurveTo(-W*.6,L*.25,-W*.62,-L*.32,0,-L*.48);
+    const geo=new THREE.ShapeGeometry(s,80);const uv=geo.attributes.uv,pa=geo.attributes.position;
+    for(let i=0;i<pa.count;i++){const X=pa.getX(i),Y=pa.getY(i);uv.setXY(i,X/W+.5,Y/L+.5);pa.setZ(i,-(.09*X*X+.05*Math.sin(X*4+Y*2)*Math.min(1,Math.abs(X))-.012*Y*Y))}
+    geo.rotateX(-Math.PI/2);geo.computeVertexNormals();return geo};
+  const m=new THREE.MeshPhysicalMaterial({map:t,bumpMap:t,bumpScale:.4,roughness:.5,clearcoat:.35,clearcoatRoughness:.3,sheen:.15,sheenColor:new THREE.Color('#bfe08a'),side:THREE.DoubleSide});
+  const main=new THREE.Mesh(mk(10,5.4),m);main.receiveShadow=true;main.castShadow=true;g.add(main);
+  [[-3.5,-1.6,-3,.7,-.5],[4,-2.2,-1.5,.8,.6],[0,-3,-6,.9,.2]].forEach(([x,y,z,s,r])=>{const l=new THREE.Mesh(mk(10*s,5.4*s),m);l.position.set(x,y,z);l.rotation.set(rnd(-.3,.1),r,rnd(-.2,.2));l.receiveShadow=true;g.add(l)});
+  const stem=new THREE.Mesh(new THREE.CylinderGeometry(.1,.14,6,12),new THREE.MeshStandardMaterial({color:'#3f6a24',roughness:.6}));stem.rotation.x=Math.PI/2.4;stem.position.set(0,-1.6,-7);g.add(stem);
+  const am=new THREE.MeshPhysicalMaterial({color:'#9fcf5a',roughness:.35,clearcoat:.6,transmission:0});
+  [[1.6,2.6],[1.9,2.9],[1.3,3.1],[-1.7,-2.8],[-1.4,-3.2],[2.1,-1.9]].forEach(([x,z])=>{const a=new THREE.Mesh(new THREE.SphereGeometry(1,14,10),am);a.scale.set(.07,.06,.11);a.position.set(x,-(.09*x*x)+.06,z);a.rotation.y=rnd(0,6);a.castShadow=true;g.add(a)});
+  return g}
+const DUST=(()=>{const n=LOW?120:260,a=new Float32Array(n*3);for(let i=0;i<n;i++){a[i*3]=(Math.random()-.5)*9;a[i*3+1]=Math.random()*4.5;a[i*3+2]=(Math.random()-.5)*9}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(a,3));const p=new THREE.Points(g,new THREE.PointsMaterial({color:'#ffe2a8',size:.03,map:glowTex,transparent:true,opacity:.7,depthWrite:false,blending:THREE.AdditiveBlending}));p.userData.base=Float32Array.from(a);return p})();
+function upgradeBeetle(o,fx){
+  if(fx!=='tint'){o.traverse(me=>{if(!me.isMesh||!me.material)return;const s=me.material;me.material=new THREE.MeshPhysicalMaterial({map:s.map,normalMap:s.normalMap,normalScale:s.normalScale,roughnessMap:s.roughnessMap,metalnessMap:s.metalnessMap,roughness:Math.min(1,s.roughness),metalness:s.metalness,clearcoat:fx==='satin'?.25:.85,clearcoatRoughness:fx==='satin'?.4:.1,specularIntensity:.9,side:THREE.DoubleSide});if(s.map)s.map.anisotropy=8;me.castShadow=true;me.receiveShadow=true});return o}
+  o.traverse(me=>{if(!me.isMesh||!me.material||!me.material.map||!me.material.map.image)return;const src=me.material,img=src.map.image,N=LOW?1024:2048;
+    const cv=document.createElement('canvas');cv.width=cv.height=N;const g=cv.getContext('2d');g.drawImage(img,0,0,N,N);const id=g.getImageData(0,0,N,N),dd=id.data;
+    const sp=document.createElement('canvas');sp.width=sp.height=N;const sg=sp.getContext('2d');sg.fillStyle='#000';for(let i=0;i<N*N/11000;i++){sg.beginPath();sg.ellipse(Math.random()*N,Math.random()*N,N/700+Math.random()*N/420,N/700+Math.random()*N/420,Math.random()*3,0,7);sg.fill()}const sd=sg.getImageData(0,0,N,N).data;
+    const rc=document.createElement('canvas');rc.width=rc.height=N;const rg=rc.getContext('2d'),rid=rg.createImageData(N,N),rd=rid.data;
+    for(let i=0;i<dd.length;i+=4){let r=dd[i]/255,gg=dd[i+1]/255,bb=dd[i+2]/255;const mx=Math.max(r,gg,bb),mn=Math.min(r,gg,bb),s=mx?(mx-mn)/mx:0;
+      const yel=mx>.22&&s>.3&&r>=bb*1.3&&gg>=bb*1.15,w=yel?Math.min(1,(mx-.22)*4)*Math.min(1,(s-.3)*5):0;
+      if(w>0){let v=Math.min(1,mx*1.04),ss=Math.min(.7,s);const nr=v,ng=v*(1-ss*.13),nb=v*(1-ss);const spot=sd[i+3]>128?.12:1;
+        r=(r*(1-w)+nr*w)*(1-(1-spot)*w);gg=(gg*(1-w)+ng*w)*(1-(1-spot)*w);bb=(bb*(1-w)+nb*w)*(1-(1-spot)*w)}
+      else{const l=(r+gg+bb)/3;r=r*.85+l*.15;gg=gg*.85+l*.15;bb=bb*.88+l*.12}
+      dd[i]=r*255;dd[i+1]=gg*255;dd[i+2]=bb*255;
+      const yy=w*(sd[i+3]>128?.3:1);rd[i]=255*(1-yy*.8);rd[i+1]=255*(.17+yy*.4);rd[i+2]=0;rd[i+3]=255}
+    g.putImageData(id,0,0);rg.putImageData(rid,0,0);
+    const mapT=new THREE.CanvasTexture(cv);mapT.encoding=THREE.sRGBEncoding;mapT.flipY=src.map.flipY;mapT.anisotropy=8;
+    const rT=new THREE.CanvasTexture(rc);rT.flipY=src.map.flipY;
+    me.material=new THREE.MeshPhysicalMaterial({map:mapT,roughnessMap:rT,roughness:1,metalness:0,clearcoat:1,clearcoatMap:rT,clearcoatRoughness:.07,bumpMap:mapT,bumpScale:.35,specularIntensity:.9,side:THREE.DoubleSide});
+    me.castShadow=true;me.receiveShadow=true});
+  return o;
+}
+/* světlé muzejní pozadí: čerstvý dubový list (chroust ho žere) */
+function oakLeaf(){const g=new THREE.Group(),s=new THREE.Shape(),N=60,pts=[];
+  for(let i=0;i<=N;i++){const t=i/N,w=Math.sin(Math.PI*t)**.75*1.25*(1+.32*Math.abs(Math.sin(t*Math.PI*5.5)));pts.push([t*6.4-3.2,w])}
+  s.moveTo(pts[0][0],0);pts.forEach(([x,w])=>s.lineTo(x,w));for(let i=N;i>=0;i--)s.lineTo(pts[i][0],-pts[i][1]);
+  const geo=new THREE.ShapeGeometry(s,8);geo.rotateX(-Math.PI/2);geo.rotateY(Math.PI/2);const pa=geo.attributes.position;
+  for(let i=0;i<pa.count;i++){const x=pa.getX(i),z=pa.getZ(i);pa.setY(i,.07*x*x+.03*Math.sin(z*2.2)-.02)}geo.computeVertexNormals();
+  const m=new THREE.MeshPhysicalMaterial({color:'#4f8a34',roughness:.6,clearcoat:.25,clearcoatRoughness:.4,sheen:.3,sheenColor:new THREE.Color('#d9f0a8'),side:THREE.DoubleSide});
+  const leaf=new THREE.Mesh(geo,m);leaf.receiveShadow=true;leaf.rotation.y=.35;g.add(leaf);
+  const vm=new THREE.MeshStandardMaterial({color:'#c9dc8e',roughness:.6});
+  const mid=new THREE.Mesh(new THREE.CylinderGeometry(.018,.04,6.6,8),vm);mid.rotation.x=Math.PI/2;mid.position.y=.0;leaf.add(mid);
+  return g}
+/* habitats */
+function habitat(type,u,v){
+  const g=new THREE.Group(),floor=new THREE.Mesh(new THREE.CircleGeometry(12,64),new THREE.MeshStandardMaterial({color:'#14271d',roughness:1}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;g.add(floor);
+  const rnd=(a,b)=>a+Math.random()*(b-a);
+  if(type==='bark'){g.add(bigLog(v));floor.visible=false}
+  if(v==='studio'){floor.material=new THREE.ShadowMaterial({opacity:.16});floor.position.y=-.12;floor.geometry=new THREE.CircleGeometry(30,64);g.add(oakLeaf())}
+  if(type==='leaf'&&v==='studio'){}
+  else if(type==='leaf'&&v==='meadow'){g.add(bigLeaf());floor.visible=false}
+  else if(type==='leaf'){const s=new THREE.Shape();s.moveTo(0,-4);s.bezierCurveTo(2.6,-2.6,2.6,2.2,0,4.2);s.bezierCurveTo(-2.6,2.2,-2.6,-2.6,0,-4);const lg=new THREE.ShapeGeometry(s,32);lg.rotateX(-Math.PI/2);
+    const leaf=new THREE.Mesh(lg,new THREE.MeshPhysicalMaterial({color:'#3f8a3a',roughness:.45,clearcoat:.4,side:THREE.DoubleSide}));leaf.position.y=-.01;leaf.receiveShadow=true;g.add(leaf);
+    const vm=new THREE.MeshStandardMaterial({color:'#8cc46a',roughness:.6});g.add(limb(V(0,0,4),V(0,0,-4.6),.05,vm));
+    for(let i=-3;i<=3;i++){const z=i*1.05;[1,-1].forEach(s=>g.add(limb(V(0,0,z),V(s*1.9*(1-Math.abs(i)/5),0,z-1.1),.025,vm)))}floor.position.y=-.4}
+  if(type==='moss'){const n=1100,im=new THREE.InstancedMesh(new THREE.SphereGeometry(1,8,6),new THREE.MeshStandardMaterial({roughness:1}),n),d=new THREE.Object3D(),c=new THREE.Color();
+    for(let i=0;i<n;i++){const a=Math.random()*7,r=Math.sqrt(Math.random())*6.5,s=rnd(.08,.2);d.position.set(Math.cos(a)*r,-s*.5,Math.sin(a)*r);d.scale.set(s,s*rnd(.6,1.4),s);d.updateMatrix();im.setMatrixAt(i,d.matrix);im.setColorAt(i,c.setHSL(rnd(.22,.3),rnd(.45,.65),rnd(.09,.2)))}
+    im.receiveShadow=true;g.add(im);for(let i=0;i<5;i++){const l=new THREE.Mesh(new THREE.CircleGeometry(rnd(.5,.9),5),new THREE.MeshStandardMaterial({color:['#7a5a2a','#a0662a','#5a3a1a'][i%3],roughness:.9,side:THREE.DoubleSide}));l.rotation.set(-Math.PI/2+rnd(-.2,.2),0,rnd(0,6));l.position.set(rnd(-4,4),.04,rnd(-4,4));if(Math.hypot(l.position.x,l.position.z)>2)g.add(l)}}
+  if(type==='flower'){const pm=new THREE.MeshPhysicalMaterial({color:'#f2a7c3',roughness:.5,sheen:1,side:THREE.DoubleSide});for(let ring=0;ring<2;ring++)for(let i=0;i<7;i++){const a=i/7*Math.PI*2+ring*.45,pe=ell(1.5-ring*.35,.1,2.6-ring*.5,ring?mat('#f7c6d8',{roughness:.5,clearcoat:0}):pm,24);pe.rotation.y=-a;pe.rotation.x=ring?.12:.05;pe.position.set(Math.sin(a)*(2.6-ring*.6),-.15-ring*.05*-1,Math.cos(a)*(2.6-ring*.6));pe.receiveShadow=true;g.add(pe)}
+    const cen=new THREE.Mesh(new THREE.CylinderGeometry(1.7,1.6,.2,40),new THREE.MeshStandardMaterial({color:'#e9b632',roughness:.8}));cen.position.y=-.1;cen.receiveShadow=true;g.add(cen);
+    const st=mat('#f6d44a',{roughness:.6,clearcoat:0});for(let i=0;i<40;i++){const a=Math.random()*7,r=1.5+Math.random()*.4,k=ell(.06,.06,.06,st,8);k.position.set(Math.cos(a)*r,.15+Math.random()*.15,Math.sin(a)*r);g.add(k)}floor.position.y=-.6}
+  if(type==='water'){const wg=new THREE.PlaneGeometry(18,18,48,48);wg.rotateX(-Math.PI/2);const w=new THREE.Mesh(wg,new THREE.MeshPhysicalMaterial({color:'#2c6f74',transparent:true,opacity:.5,roughness:.05,metalness:.1,clearcoat:1,depthWrite:false}));w.position.y=.42;g.add(w);u.water={g:wg,base:Float32Array.from(wg.attributes.position.array)};
+    floor.position.y=-1.6;floor.material.color.set('#1a2a20');const dm=new THREE.MeshStandardMaterial({color:'#4f9a3a',roughness:.7});
+    for(let i=0;i<26;i++){const d=new THREE.Mesh(new THREE.CircleGeometry(rnd(.12,.25),10),dm);d.rotation.x=-Math.PI/2;const a=Math.random()*7,r=rnd(2.2,7);d.position.set(Math.cos(a)*r,.44,Math.sin(a)*r);g.add(d)}
+    const rm=new THREE.MeshStandardMaterial({color:'#5d7a3a',roughness:.8});for(let i=0;i<14;i++){const a=rnd(2.2,4.2),r=rnd(4,7),h=rnd(2.5,4.5),x=Math.cos(a)*r,z=Math.sin(a)*r;g.add(limb(V(x,-1.6,z),V(x+rnd(-.3,.3),h,z+rnd(-.3,.3)),.05,rm))}}
+  return g;
+}
+
+/* studio */
+window.S=(()=>{
+  const box=$('#v3d'),cv=document.createElement('canvas');box.prepend(cv);
+  const r=mkRenderer(cv),sc=new THREE.Scene();if(LOW)r.setPixelRatio(Math.min(devicePixelRatio,1.5));
+  const pm=new THREE.PMREMGenerator(r);let env=null,jEnv=null,prem=false;if(THREE.RoomEnvironment)env=pm.fromScene(new THREE.RoomEnvironment(),.04).texture;
+  const BG={},ENV={};let mode=null;
+  const STUDIO_BG=new THREE.Color('#e9ece3');
+  ['jungle','oak','meadow'].forEach(k=>{BG[k]=TL.load('textures/'+k+'.jpg');BG[k].encoding=THREE.sRGBEncoding;TL.load('textures/'+k+'.jpg',t=>{t.encoding=THREE.sRGBEncoding;t.mapping=THREE.EquirectangularReflectionMapping;ENV[k]=pm.fromEquirectangular(t).texture;if(mode===k)look(k)})});
+  const applyEnv=o=>{const e=prem&&ENV[mode]?ENV[mode]:env;if(e)o.traverse(m=>{if(m.isMesh&&m.material&&m.material.isMeshStandardMaterial){m.material.envMap=e;m.material.envMapIntensity=mode==='studio'?.45:prem?1:.6;m.material.needsUpdate=true}})};
+  const cam=new THREE.PerspectiveCamera(40,1,.1,100);const home=()=>{cam.position.set(3.8,2.7,4.4);ctl.target.set(0,.5,0);ctl.update()};
+  const ctl=new THREE.OrbitControls(cam,cv);ctl.enableDamping=true;ctl.enablePan=false;ctl.minDistance=2.2;ctl.maxDistance=10;ctl.maxPolarAngle=1.52;ctl.autoRotate=true;ctl.autoRotateSpeed=1.1;home();
+  const hemi=new THREE.HemisphereLight('#cfe8d8','#1a2a20',.55);sc.add(hemi);
+  const key=new THREE.DirectionalLight('#fff1d6',2.1);key.castShadow=true;key.shadow.mapSize.set(LOW?1024:2048,LOW?1024:2048);key.shadow.bias=-.0004;key.shadow.normalBias=.03;Object.assign(key.shadow.camera,{left:-4.5,right:4.5,top:4.5,bottom:-4.5,near:1,far:30});sc.add(key);
+  const rim=new THREE.DirectionalLight('#7fd6b0',1.1);sc.add(rim);
+  const warm=new THREE.PointLight('#F4A261',.6,12);warm.position.set(-3,2,3);sc.add(warm);sc.add(DUST);
+  const look=m=>{mode=m;const p=!!m;prem=p;DUST.visible=p;
+    if(m==='studio'){sc.background=STUDIO_BG;sc.fog=null;sc.environment=env;DUST.visible=false;
+      hemi.color.set('#ffffff');hemi.groundColor.set('#cdc5b2');hemi.intensity=.45;key.color.set('#fff3df');key.intensity=1.7;key.position.set(-3,9,4);
+      rim.color.set('#F4A261');rim.intensity=1.2;rim.position.set(4,3,-6);warm.intensity=.15;
+      ctl.minPolarAngle=.25;ctl.maxPolarAngle=1.36;ctl.maxDistance=8.5;ctl.minDistance=1.8}
+    else if(p){const oak=m==='oak';sc.background=BG[m];sc.fog=new THREE.FogExp2(oak?'#3a3420':m==='meadow'?'#5a7a2a':'#2f3111',m==='meadow'?.02:.03);sc.environment=ENV[m]||null;
+      if(m==='meadow'){hemi.color.set('#e8f4d0');hemi.groundColor.set('#2f4a1c');hemi.intensity=.5;key.color.set('#fff3d8');key.intensity=2.5;key.position.set(-4,10,3);rim.color.set('#d8f0a0');rim.intensity=.9;rim.position.set(5,3,-5);warm.intensity=.2}
+      else if(oak){hemi.color.set('#cdd8b4');hemi.groundColor.set('#2a1d12');hemi.intensity=.45;key.color.set('#ffb870');key.intensity=3;key.position.set(8,5,-3);rim.color.set('#a9bfe8');rim.intensity=.8;rim.position.set(-6,4,5);warm.intensity=.35}
+      else{hemi.color.set('#d9e8b8');hemi.groundColor.set('#2a1c10');hemi.intensity=.5;key.color.set('#ffd29a');key.intensity=2.8;key.position.set(-5,9,-4);rim.color.set('#b8e08a');rim.intensity=1.2;rim.position.set(6,4,6);warm.intensity=.25}
+      ctl.minPolarAngle=.35;ctl.maxPolarAngle=1.36;ctl.maxDistance=8.5;ctl.minDistance=1.8}
+    else{sc.background=new THREE.Color('#0c1712');sc.fog=new THREE.Fog('#0c1712',10,24);sc.environment=null;hemi.color.set('#cfe8d8');hemi.groundColor.set('#1a2a20');hemi.intensity=.55;
+      key.color.set('#fff1d6');key.intensity=2.1;key.position.set(4,7,3);rim.color.set('#7fd6b0');rim.intensity=1.1;rim.position.set(-5,3,-4);warm.intensity=.6;
+      ctl.minPolarAngle=0;ctl.maxPolarAngle=1.52;ctl.maxDistance=10;ctl.minDistance=2.2}
+    if(b)applyEnv(b.obj)};
+  let comp=null,bokeh=null,fin=null;
+  if(!LOW&&THREE.EffectComposer&&THREE.BokehPass&&THREE.ShaderPass){try{
+    comp=new THREE.EffectComposer(r,new THREE.WebGLRenderTarget(2,2,{type:THREE.HalfFloatType}));comp.addPass(new THREE.RenderPass(sc,cam));
+    bokeh=new THREE.BokehPass(sc,cam,{focus:5,aperture:.0035,maxblur:.009});comp.addPass(bokeh);
+    fin=new THREE.ShaderPass({uniforms:{tDiffuse:{value:null},exposure:{value:1.05},time:{value:0},vig:{value:.25}},
+      vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+      fragmentShader:'uniform sampler2D tDiffuse;uniform float exposure,time,vig;varying vec2 vUv;vec3 fit(vec3 v){vec3 a=v*(v+.0245786)-.000090537;vec3 b=v*(.983729*v+.4329510)+.238081;return a/b;}vec3 aces(vec3 c){const mat3 I=mat3(vec3(.59719,.07600,.02840),vec3(.35458,.90834,.13383),vec3(.04823,.01566,.83777));const mat3 O=mat3(vec3(1.60475,-.10208,-.00327),vec3(-.53108,1.10813,-.07276),vec3(-.07367,-.00605,1.07602));c*=exposure/.6;return clamp(O*fit(I*c),0.,1.);}vec3 srgb(vec3 c){return mix(c*12.92,1.055*pow(c,vec3(1./2.4))-.055,step(.0031308,c));}void main(){vec3 c=srgb(aces(texture2D(tDiffuse,vUv).rgb));c*=1.-vig*smoothstep(.35,.85,length((vUv-.5)*vec2(1.15,1.)));float n=fract(sin(dot(vUv*vec2(1733.,1471.)+time,vec2(12.9898,78.233)))*43758.5453);c+=(n-.5)*.018;gl_FragColor=vec4(c,1.);}'});
+    comp.addPass(fin)}catch(err){comp=null}}
+  let hab=null,b=null,tOpen=0,u={},visible=true;const HABC={},HQ={};
+  const st={visible:true};
+  const capTxt=s=>(custom[s.id]?'Tvůj model':REAL[s.id]?'3D model':s.model?'Načítám 3D model…':'Ilustrační model')+', '+HAB[s.hab].toLowerCase();
+  const placeB=s=>{if(b)sc.remove(b.obj);
+    const real=custom[s.id]||REAL[s.id];if(real){b={obj:real,setOpen:()=>{},glow:null,open:0,real:1,custom:!!custom[s.id]}}else{b=buildBeetle(s.m);if(s.model)loadReal(s)}
+    b.obj.position.y=s.hab==='water'?.02:s.hab==='bark'?.06:0;applyEnv(b.obj);sc.add(b.obj);tOpen=0;$('#openBtn').textContent='Otevřít krovky';
+    $('#openBtn').disabled=!!b.real||!s.m.wings;$('#openBtn').title=!s.m.wings?'Tento druh nelétá':b.custom?'U nahraného modelu nelze':b.real?'U skutečného 3D modelu krovky otevřít nejde':'';$('#clrBtn').hidden=!custom[s.id];
+    $('#vcap').textContent=capTxt(s);
+    $('#vhint').textContent=REAL[s.id]?(s.credit||''):s.model?'':'Pro tento druh zatím používám ilustrační model vytvořený v kódu.'};
+  st.show=()=>{st.shown=1;const s=SP[cur];look(s.look||null);if(hab)sc.remove(hab);
+    const hk=s.hab+'|'+(s.look||'');if(!HABC[hk]){const uu={};HABC[hk]={g:habitat(s.hab,uu,s.look),u:uu}}
+    hab=HABC[hk].g;u=HABC[hk].u;sc.add(hab);placeB(s)};
+  const mkLoader=()=>{const L=new THREE.GLTFLoader();if(window.MeshoptDecoder)L.setMeshoptDecoder(MeshoptDecoder);return L};
+  const isCur=s=>SP[cur].id===s.id;
+  /* textury nahrát do GPU postupně (jedna za snímek), aby stránka při zobrazení modelu nezamrzla */
+  const gpuWarm=(o,done)=>{const ts=[];o.traverse(m=>{if(m.isMesh&&m.material)['map','normalMap','roughnessMap','metalnessMap','clearcoatMap','bumpMap','emissiveMap','aoMap'].forEach(k=>{const t=m.material[k];if(t&&!ts.includes(t))ts.push(t)})});
+    const step=()=>{const t=ts.shift();if(!t)return done();try{r.initTexture(t)}catch(e){}requestAnimationFrame(step)};requestAnimationFrame(step)};
+  /* nejdřív lehká verze (rychle vidět model), na počítači pak na pozadí 4K verze */
+  const loadHQ=s=>{if(LOW||!s.modelHQ||!window.MeshoptDecoder||HQ[s.id])return;HQ[s.id]=1;
+    mkLoader().load(s.modelHQ,g=>{const o=addGlow(fitModel(upgradeBeetle(g.scene,s.fx),s.fit),s);gpuWarm(o,()=>{REAL[s.id]=o;if(isCur(s)&&!custom[s.id])placeB(s)})},
+      x=>{if(isCur(s)&&x.total&&!custom[s.id])$('#vcap').textContent='Dotahuji detailní model, '+Math.round(x.loaded/x.total*100)+' %'},
+      ()=>{if(isCur(s))$('#vcap').textContent=capTxt(s)})};
+  const loadReal=s=>{if(LOADING[s.id])return;LOADING[s.id]=1;
+    mkLoader().load(s.model,g=>{const o=addGlow(fitModel(upgradeBeetle(g.scene,s.fx),s.fit),s);gpuWarm(o,()=>{REAL[s.id]=o;if(isCur(s))placeB(s);loadHQ(s)})},
+      x=>{if(isCur(s)&&x.total)$('#vcap').textContent='Načítám 3D model… '+Math.round(x.loaded/x.total*100)+' %'},
+      ()=>{LOADING[s.id]=0;if(isCur(s))$('#vcap').textContent='3D model se nepodařilo načíst, zobrazuji ilustraci'})};
+  $('#openBtn').onclick=()=>{tOpen=tOpen?0:1;$('#openBtn').textContent=tOpen?'Zavřít krovky':'Otevřít krovky'};
+  $('#rotBtn').onclick=e=>{ctl.autoRotate=!ctl.autoRotate;e.currentTarget.classList.toggle('on',ctl.autoRotate)};
+  $('#resetBtn').onclick=home;
+  $('#clrBtn').onclick=()=>{delete custom[SP[cur].id];placeB(SP[cur])};
+  const glbIn=$('#glbIn');if(glbIn)glbIn.onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;$('#vcap').textContent='Načítám model…';
+    try{const buf=await f.arrayBuffer();mkLoader().parse(buf,'',gl=>{custom[SP[cur].id]=fitModel(gl.scene);placeB(SP[cur])},err=>{$('#vcap').textContent='Model se nepodařilo načíst – použij soubor .glb'})}catch(err){$('#vcap').textContent='Model se nepodařilo načíst'}};
+  const fit=()=>{const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();if(comp){comp.setSize(w,h);bokeh.uniforms.aspect.value=w/h}};
+  const ro=new ResizeObserver(fit);ro.observe(box);
+  const vio=new IntersectionObserver(es=>{st.visible=es[0].isIntersecting});vio.observe(box);
+  st.update=t=>{ctl.update();if(b){b.open+=(tOpen-b.open)*.07;b.setOpen(b.open);if(b.glow)b.glow.material.emissiveIntensity=1.6+Math.sin(t*3)*.9;const gs=b.obj.userData.gs;if(gs)gs.material.opacity=.55+Math.sin(t*3)*.3}
+    if(u.water){const p=u.water.g.attributes.position,a=p.array,bs=u.water.base;for(let i=0;i<a.length;i+=3)a[i+1]=bs[i+1]+Math.sin(bs[i]*1.3+t*1.4)*.035+Math.cos(bs[i+2]*1.1+t*1.1)*.035;p.needsUpdate=true}
+    if(prem){const a=DUST.geometry.attributes.position.array,bs=DUST.userData.base;for(let i=0;i<a.length;i+=3){a[i]=bs[i]+Math.sin(t*.15+i)*.25;a[i+1]=bs[i+1]+Math.sin(t*.22+i*.7)*.18}DUST.geometry.attributes.position.needsUpdate=true}
+    if(comp){bokeh.uniforms.focus.value=cam.position.distanceTo(ctl.target);bokeh.uniforms.aperture.value=prem?.0022:.0012;fin.uniforms.time.value=t%10;fin.uniforms.vig.value=mode==='studio'?.1:prem?.32:.18;fin.uniforms.exposure.value=mode==='studio'?.68:1.05;comp.render()}else r.render(sc,cam)};
+  fit();const lz=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!st.shown)st.show()},{rootMargin:'300px 0px'});lz.observe(box);return st;
+})();
+/* ---------- úvodní exponát: 3D roháč posazený na kmen ve fotografii lesa ---------- */
+window.H=(()=>{
+  const stage=$('#heroStage'),tag=$('#htag'),bg=$('.hbg');if(!stage)return null;
+  let r;try{r=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'})}catch(e){stage.classList.add('fail');return null}
+  r.setClearColor(0x000000,0);r.setPixelRatio(Math.min(devicePixelRatio,LOW?1.5:2));r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;
+  r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.05;r.outputEncoding=THREE.sRGBEncoding;stage.prepend(r.domElement);
+  const sc=new THREE.Scene(),pm=new THREE.PMREMGenerator(r);if(THREE.RoomEnvironment)sc.environment=pm.fromScene(new THREE.RoomEnvironment(),.04).texture;
+  /* odlesky na krovkách z téže fotografie lesa, takže brouk nese její zelené a zlaté světlo */
+  TL.load('img/les-hero-m.webp',t=>{t.encoding=THREE.sRGBEncoding;t.mapping=THREE.EquirectangularReflectionMapping;sc.environment=pm.fromEquirectangular(t).texture;dirty=1});
+  const cam=new THREE.PerspectiveCamera(26,1,.1,80);
+  /* světla podle fotky: slunce vpravo nahoře za kmenem, zelené okolní světlo z koruny, slabé přední projasnění */
+  const hemi=new THREE.HemisphereLight('#c3dc9c','#2a2213',.6);
+  const sun=new THREE.DirectionalLight('#ffdfa6',2.6);sun.position.set(5,8,-4);sun.castShadow=true;sun.shadow.mapSize.set(LOW?1024:2048,LOW?1024:2048);sun.shadow.bias=-.0008;sun.shadow.normalBias=.03;sun.shadow.radius=4;Object.assign(sun.shadow.camera,{left:-8,right:8,top:8,bottom:-8,near:.5,far:40});
+  const fill=new THREE.DirectionalLight('#d9e8c8',.55);fill.position.set(-4,3,7);
+  const top=new THREE.DirectionalLight('#fff4dc',.9);top.position.set(0,10,2);
+  sc.add(hemi,sun,fill,top);
+  const world=new THREE.Group();sc.add(world);
+  /* zachytávač stínu + měkký kontaktní stín pod tělem, aby nohy stály na kůře */
+  const sh=new THREE.Mesh(new THREE.CircleGeometry(3.4,48),new THREE.ShadowMaterial({opacity:.38}));sh.rotation.x=-Math.PI/2;sh.receiveShadow=true;world.add(sh);
+  const ao=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d'),gr=g.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'rgba(0,0,0,.55)');gr.addColorStop(.5,'rgba(0,0,0,.22)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(0,0,128,128);
+    const m=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false,toneMapped:false}));m.rotation.x=-Math.PI/2;m.position.y=.004;m.scale.set(2.6,1.7,1);m.renderOrder=-1;return m})();world.add(ao);
+  const sp=SP.find(s=>s.id==='rohac');let BASE=-.5,beetle=null,dirty=1;const st={visible:true};
+  const L=new THREE.GLTFLoader();if(window.MeshoptDecoder)L.setMeshoptDecoder(MeshoptDecoder);
+  const warm=(o,done)=>{const ts=[];o.traverse(m=>{if(m.isMesh&&m.material)['map','normalMap','roughnessMap','metalnessMap','clearcoatMap','bumpMap','aoMap'].forEach(k=>{const t=m.material[k];if(t&&!ts.includes(t))ts.push(t)})});
+    const step=()=>{const t=ts.shift();if(!t)return done();try{r.initTexture(t)}catch(e){}requestAnimationFrame(step)};requestAnimationFrame(step)};
+  const put=o=>{if(beetle)world.remove(beetle);beetle=o;o.position.set(0,0,0);o.rotation.y=BASE;world.add(o);ao.rotation.z=-BASE;dirty=1;stage.classList.add('ready')};
+  const prog=x=>{if(x.total)stage.style.setProperty('--p',Math.max(8,Math.round(x.loaded/x.total*100))+'%')};
+  const prep=g=>{const o=fitModel(upgradeBeetle(g.scene,sp.fx),sp.fit||3.2);o.traverse(m=>{if(m.isMesh&&m.material){m.material.envMapIntensity=.9;m.castShadow=true;m.receiveShadow=false}});return o};
+  const loadHQ=()=>{if(LOW||!sp.modelHQ||!window.MeshoptDecoder)return;L.load(sp.modelHQ,g=>{const o=prep(g);warm(o,()=>put(o))},undefined,()=>{})};
+  L.load(sp.model,g=>{const o=prep(g);warm(o,()=>{put(o);(window.requestIdleCallback||setTimeout)(loadHQ,{timeout:2500})})},prog,()=>{stage.classList.add('fail')});
+  stage.classList.add('on');
+  /* Bod na kmeni ve fotografii (zlomky šířky a výšky obrázku), kam brouk šlape; náklon kmene a velikost brouka podle šířky okna */
+  const IMG={w:1672,h:941},SET={desk:{ax:.553,ay:.787,roll:.08,want:.35,el:.13},tab:{ax:.53,ay:.79,roll:.07,want:.5,el:.13},mob:{ax:.575,ay:.79,roll:.07,want:.8,el:.14}};
+  let W=0,Hh=0,mode='desk',S0=SET.desk,anchor={x:0,y:0},dist=10;const v3=new THREE.Vector3();
+  const pct=(v,box,img)=>{const p=parseFloat(v)/100;return (box-img)*(isNaN(p)?.5:p)};
+  const place=()=>{const cs=getComputedStyle(bg),bw=bg.offsetWidth,bh=bg.offsetHeight,s=Math.max(bw/IMG.w,bh/IMG.h),iw=IMG.w*s,ih=IMG.h*s;
+    const [px,py]=cs.backgroundPosition.split(' ');const ox=bg.offsetLeft+pct(px,bw,iw),oy=bg.offsetTop+pct(py,bh,ih);
+    /* bod v souřadnicích úvodu -> v souřadnicích plátna */
+    let sx=0,sy=0,e=stage;while(e&&e!==hero){sx+=e.offsetLeft;sy+=e.offsetTop;e=e.offsetParent}
+    anchor.x=ox+S0.ax*iw-sx;anchor.y=oy+S0.ay*ih-sy};
+  const fit=()=>{const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;W=w;Hh=h;r.setSize(w,h,false);cam.aspect=w/h;
+    mode=innerWidth<=720?'mob':innerWidth<=1180?'tab':'desk';S0=SET[mode];
+    if(mode==='mob'){bg.style.height=(stage.offsetTop+stage.offsetHeight+10)+'px'}else bg.style.height='';
+    world.rotation.z=S0.roll;
+    const vf=cam.fov*Math.PI/180,hf=2*Math.atan(Math.tan(vf/2)*cam.aspect),vw=mode==='mob'?w:innerWidth;
+    dist=Math.min(20,Math.max(5,3.3/(S0.want*vw/w*2*Math.tan(hf/2))));
+    cam.position.set(Math.sin(.18)*Math.cos(S0.el)*dist,Math.sin(S0.el)*dist+.55,Math.cos(.18)*Math.cos(S0.el)*dist);cam.lookAt(0,.55,0);
+    cam.clearViewOffset();cam.updateProjectionMatrix();cam.updateMatrixWorld();place();
+    /* posunout záběr tak, aby místo dotyku nohou (počátek) leželo přesně na kmeni ve fotce */
+    v3.set(0,0,0).project(cam);const p0x=(v3.x*.5+.5)*w,p0y=(-v3.y*.5+.5)*h;
+    cam.setViewOffset(w,h,p0x-anchor.x,p0y-anchor.y,w,h);cam.updateProjectionMatrix();dirty=1};
+  new ResizeObserver(fit).observe(stage);new ResizeObserver(fit).observe(hero);
+  new IntersectionObserver(es=>{st.visible=es[0].isIntersecting},{rootMargin:'80px'}).observe(stage);
+  let tagX=-1,tagY=-1;
+  st.update=t=>{const still=RM.matches;if(still&&!dirty)return;dirty=0;
+    if(beetle&&!still){beetle.rotation.y=BASE+Math.sin(t*.16)*.07+Math.sin(t*.051)*.04;ao.rotation.z=-beetle.rotation.y}
+    if(!still)sun.intensity=2.6+Math.sin(t*.5)*.12+Math.sin(t*1.3)*.05;
+    r.render(sc,cam);
+    if(beetle&&tag&&mode!=='mob'){v3.set(0,.95,0).applyMatrix4(beetle.matrixWorld).project(cam);const x=Math.round((v3.x*.5+.5)*W-tag.offsetWidth*.35),y=Math.round((-v3.y*.5+.5)*Hh-tag.offsetHeight-12);
+      if(Math.abs(x-tagX)>.5||Math.abs(y-tagY)>.5){tagX=x;tagY=y;tag.style.setProperty('--tx',x+'px');tag.style.setProperty('--ty',y+'px')}}};
+  RM.addEventListener&&RM.addEventListener('change',()=>dirty=1);
+  fit();return st;
+})();
+
+
+/* forest */
+let F=null,fOpen=false;
+/* 3D procházka lesem (v7): fotografické plány lesa jako kulisa (matte painting), do nich jsou usazené skutečné GLB modely brouků
+   se stíny a světlem podle místa. Kamera se pohybuje jen ořezem pohledu (setViewOffset), takže brouci zůstávají přesně na svém místě. */
+function makeForest(){
+  const cv=$('#fc'),r=mkRenderer(cv);r.autoClear=false;r.setPixelRatio(Math.min(devicePixelRatio,LOW?1.5:1.75));
+  const PW=1672,PH=941,PA=PW/PH,FOV=32,D=10,TH=Math.tan(FOV/2*Math.PI/180),WPP=2*D*TH/PH;
+  const RMm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* místa a brouci: x,y = bod na fotce (px v 1672×941), kde brouk stojí; len = délka v px; el = sklon povrchu k divákovi; roll = boční sklon; R = jak daleko smí odejít */
+  const LOC=[
+    {img:'img/les/les-buk',t:'Padlý buk',d:'Ztrouchnivělý kmen porostlý mechem. Mrtvé dřevo je domovem larev mnoha brouků, proto je v lese tak cenné.',mob:1000,sun:[-7,6,-5],ray:[.04,.05],rs:.35,li:.65,
+      b:[{id:'tesarik',x:1040,y:497,len:300,yaw:-.9,el:.34,roll:-.12,R:.22},{id:'chroust',x:1420,y:566,len:175,yaw:2.5,el:.3,roll:.06,R:.25}]},
+    {img:'img/les/les-potok',t:'Potok pod kapradím',d:'Vlhký břeh potoka s kapradím, mechem a houbami. Na kamenech se brouci vyhřívají v prvních paprscích.',mob:1000,sun:[6,7,-8],ray:[.76,0],rs:.8,
+      b:[{id:'zlatohlavek',x:1078,y:672,len:210,yaw:.5,el:.38,roll:.05,R:.28},{id:'slunecko',x:912,y:779,len:56,yaw:-.6,el:.5,roll:.05,R:.25}]},
+    {img:'img/les/les-dest',t:'Deštivý potok',d:'Po dešti se les rozvoní a ožije. Mokrý mech na kmeni drží vodu celé dny.',mob:520,sun:[1,10,-3],ray:[.62,0],rs:.25,
+      b:[{id:'svetluska',x:415,y:432,len:170,yaw:.7,el:.36,roll:-.18,R:.22}]},
+    {img:'img/les/les-dub',t:'Starý dub',d:'Na konci cesty mohutný padlý dub. Právě takové staré stromy potřebuje roháč obecný.',mob:930,sun:[5,8,-4],ray:[.88,0],rs:.22,
+      b:[{id:'rohac',x:925,y:741,len:400,yaw:-.5,el:.14,roll:.08,R:.18}]}];
+  const ST=[];LOC.forEach((L,li)=>{ST.push({li});L.b.forEach((b,bi)=>ST.push({li,bi}))});
+  /* ---- fotografická kulisa s barevným laděním, mlhou, paprsky a hloubkou ostrosti ---- */
+  const TLp=new THREE.TextureLoader(),texs=[],envs=[];
+  const loadPlate=i=>texs[i]||(texs[i]=TLp.load(LOC[i].img+'.webp',t=>{t.encoding=THREE.sRGBEncoding;t.needsUpdate=true;ready()}));
+  const pm=new THREE.PMREMGenerator(r);
+  const loadEnv=i=>{if(envs[i]!==undefined)return;envs[i]=null;TLp.load(LOC[i].img+'-env.webp',t=>{t.encoding=THREE.sRGBEncoding;t.mapping=THREE.EquirectangularReflectionMapping;envs[i]=pm.fromEquirectangular(t).texture;t.dispose()})};
+  const blank=new THREE.DataTexture(new Uint8Array([12,26,19,255]),1,1);blank.needsUpdate=true;
+  const pu={tA:{value:blank},tB:{value:blank},rA:{value:new THREE.Vector4(0,0,1,1)},rB:{value:new THREE.Vector4(0,0,1,1)},mixAB:{value:0},time:{value:0},
+    e:{value:1},s:{value:1},c:{value:1},tint:{value:new THREE.Vector3(1,1,1)},lift:{value:new THREE.Vector3()},fog:{value:0},fc:{value:new THREE.Vector3(1,1,1)},
+    ray:{value:0},sunA:{value:new THREE.Vector2(.7,0)},sunB:{value:new THREE.Vector2(.7,0)},rsA:{value:.5},rsB:{value:.5},night:{value:0},vig:{value:.3},blurA:{value:0},blurB:{value:0},wet:{value:0},asp:{value:1}};
+  const pmat=new THREE.ShaderMaterial({uniforms:pu,depthTest:false,depthWrite:false,
+    vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}',
+    fragmentShader:`precision highp float;varying vec2 vUv;uniform sampler2D tA,tB;uniform vec4 rA,rB;uniform float mixAB,time,e,s,c,fog,ray,night,vig,blurA,blurB,rsA,rsB,wet,asp;uniform vec3 tint,lift,fc;uniform vec2 sunA,sunB;
+    float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+    float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+    float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=p*2.03+17.;a*=.5;}return v;}
+    vec2 puv(vec4 r){return vec2(r.x+vUv.x*r.z,1.-(r.y+(1.-vUv.y)*r.w));}
+    vec3 tap(sampler2D t,vec2 u,float b){vec3 col=texture2D(t,u).rgb;if(b<.0004)return col;
+      vec2 k=vec2(b/asp*.5625,b);col+=texture2D(t,u+k*vec2(1,0)).rgb+texture2D(t,u+k*vec2(-1,0)).rgb+texture2D(t,u+k*vec2(0,1)).rgb+texture2D(t,u+k*vec2(0,-1)).rgb;
+      col+=texture2D(t,u+k*vec2(.7,.7)).rgb+texture2D(t,u+k*vec2(-.7,.7)).rgb+texture2D(t,u+k*vec2(.7,-.7)).rgb+texture2D(t,u+k*vec2(-.7,-.7)).rgb;return col/9.;}
+    vec3 rays(vec2 u,vec2 sp,float st){vec2 d=u-sp;d.x*=1.78;float a=atan(d.x,d.y);float l=length(d);
+      float b=pow(n(vec2(a*6.,time*.06))*.65+n(vec2(a*15.,time*.04+3.))*.35,3.)*1.6;return vec3(1.,.86,.6)*b*smoothstep(1.25,.05,l)*smoothstep(.0,.22,l)*smoothstep(-.1,.35,u.y<1.?1.-u.y:0.)*st;}
+    vec3 look(sampler2D t,vec4 r,float b,vec2 sp,float st){vec2 u=puv(r);vec3 col=tap(t,u,b);vec2 pu2=vec2(u.x,1.-u.y);
+      col+=rays(pu2,sp,st)*ray;
+      float f=fbm(pu2*vec2(3.,5.)+vec2(time*.012,0.))*.75+fbm(pu2*9.-vec2(time*.02,0.))*.25;
+      float depth=smoothstep(1.05,.25,pu2.y);col=mix(col,fc,clamp(fog*(f*1.25)*(.45+.75*depth),0.,.92));
+      return col;}
+    void main(){vec3 col=look(tA,rA,blurA,sunA,rsA);if(mixAB>.001)col=mix(col,look(tB,rB,blurB,sunB,rsB),mixAB);
+      col*=e;float L=dot(col,vec3(.2126,.7152,.0722));col=mix(vec3(L),col,s);col=(col-.5)*c+.5;col=col*tint+lift;
+      col=mix(col,col*vec3(.92,.97,1.04)+vec3(0.,.01,.02)*smoothstep(.3,.9,L),wet);
+      col+=vec3(.6,.75,1.)*pow(L,3.)*night*.6;
+      vec2 q=vUv-.5;col*=1.-vig*smoothstep(.25,.95,length(q*vec2(1.,.8))*1.25);
+      col+=(h(vUv*vec2(1733.,977.)+fract(time))-.5)*.012;gl_FragColor=vec4(max(col,0.),1.);}`});
+  const pScene=new THREE.Scene(),oCam=new THREE.OrthographicCamera(-1,1,1,-1,0,1);pScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),pmat));
+  /* ---- scéna s brouky ---- */
+  const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(FOV,PA,.1,60);
+  const hemi=new THREE.HemisphereLight('#ffdcae','#2a2010',.55);sc.add(hemi);
+  const sun=new THREE.DirectionalLight('#ffc988',2.6);sun.castShadow=true;sun.shadow.mapSize.set(LOW?1024:2048,LOW?1024:2048);sun.shadow.bias=-.0004;sun.shadow.normalBias=.02;
+  Object.assign(sun.shadow.camera,{left:-7,right:7,top:7,bottom:-7,near:.5,far:40});sun.target.position.set(0,0,-D);sc.add(sun,sun.target);
+  const fill=new THREE.DirectionalLight('#ffffff',.35);fill.position.set(0,2,4);sc.add(fill);
+  const aoTex=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d'),gr=g.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'rgba(0,0,0,.6)');gr.addColorStop(.5,'rgba(0,0,0,.25)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(0,0,128,128);return new THREE.CanvasTexture(c)})();
+  const rayDir=(x,y)=>new THREE.Vector3((x/PW*2-1)*TH*PA,(1-y/PH*2)*TH,-1);
+  const groups=LOC.map(()=>{const g=new THREE.Group();g.visible=false;sc.add(g);return g});
+  const BE=[];// všichni brouci
+  LOC.forEach((L,li)=>L.b.forEach((q,bi)=>{const s=SP.find(x=>x.id===q.id),G=new THREE.Group(),W=new THREE.Group();
+    const p=rayDir(q.x,q.y).multiplyScalar(D);G.position.copy(p);G.rotation.set(q.el,0,q.roll);G.scale.setScalar(q.len*WPP/3.2);
+    const sh=new THREE.Mesh(new THREE.CircleGeometry(2.6,40),new THREE.ShadowMaterial({opacity:.55,transparent:true,depthWrite:false}));sh.rotation.x=-Math.PI/2;sh.position.y=.004;sh.receiveShadow=true;
+    const ao=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:aoTex,transparent:true,depthWrite:false,toneMapped:false,opacity:.8}));ao.rotation.x=-Math.PI/2;ao.position.y=.006;ao.scale.set(2.4,2.4,1);ao.renderOrder=-1;
+    G.add(sh,ao,W);groups[li].add(G);
+    BE.push({li,bi,q,s,G,W,sh,ao,obj:null,hq:0,mats:[],op:0,st:{a:q.yaw,x:0,z:0,turn:0,pause:1+Math.random()*2,walk:0},hs:null})}));
+  const L0=new THREE.GLTFLoader();if(window.MeshoptDecoder)L0.setMeshoptDecoder(MeshoptDecoder);
+  const prep=(g,s)=>{const o=addGlow(fitModel(upgradeBeetle(g.scene,s.fx),s.fit),s),mats=[];
+    o.traverse(m=>{if(m.isMesh&&m.material){m.castShadow=true;m.receiveShadow=false;const ms=Array.isArray(m.material)?m.material:[m.material];ms.forEach(x=>{x.transparent=true;mats.push(x)})}
+      if(m.isSprite){m.material.transparent=true}});o.userData.mats=mats;return o};
+  const put=(b,o)=>{if(b.obj)b.W.remove(b.obj);b.obj=o;b.mats=o.userData.mats;b.W.add(o);ready()};
+  const loadB=(b,hq)=>{const url=hq?b.s.modelHQ:b.s.model;if(!url||b['l'+(hq?1:0)])return;b['l'+(hq?1:0)]=1;
+    L0.load(url,g=>{const o=prep(g,b.s);if(hq||!b.hq){if(hq)b.hq=1;put(b,o)}},undefined,()=>{})};
+  const loadLoc=i=>{if(i<0||i>=LOC.length)return;loadPlate(i);loadEnv(i);BE.filter(b=>b.li===i).forEach(b=>loadB(b,0))};
+  /* ---- částice: prach ve světle, déšť, světlušky ---- */
+  const fx=new THREE.Scene();
+  const inFr=(z)=>{const zz=-z;return [(Math.random()*2-1)*TH*PA*z,(Math.random()*2-1)*TH*z,zz]};
+  const mkPts=(n,col,size,z0,z1,vc)=>{const g=new THREE.BufferGeometry(),a=new Float32Array(n*3),cc=new Float32Array(n*3);for(let i=0;i<n;i++){a.set(inFr(z0+Math.random()*(z1-z0)),i*3);cc.set([1,1,1],i*3)}
+    g.setAttribute('position',new THREE.BufferAttribute(a,3));if(vc)g.setAttribute('color',new THREE.BufferAttribute(cc,3));
+    const p=new THREE.Points(g,new THREE.PointsMaterial({color:col,size,map:glowTex,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,vertexColors:!!vc,opacity:0}));
+    p.userData.base=Float32Array.from(a);p.userData.ph=Array.from({length:n},()=>Math.random()*6.28);fx.add(p);return p};
+  const dust=mkPts(LOW?160:320,'#ffe2b0',.035,3,12),flies=mkPts(LOW?40:70,'#d9ff6e',.16,4,13,1);
+  const rn=LOW?500:1300,ra=new Float32Array(rn*6);for(let i=0;i<rn;i++){const z=2+Math.random()*12,[x,y]=inFr(z);ra.set([x,y,-z,x-.03,y-.32,-z],i*6)}
+  const rg=new THREE.BufferGeometry();rg.setAttribute('position',new THREE.BufferAttribute(ra,3));const rain=new THREE.LineSegments(rg,new THREE.LineBasicMaterial({color:'#c9dbe4',transparent:true,opacity:0,depthWrite:false}));fx.add(rain);
+  /* ---- nálady ---- */
+  const MO={golden:{e:1,s:1.06,c:1.06,tint:[1.07,1,.88],lift:[0,0,0],fog:.12,fc:[1,.84,.6],ray:.55,wet:0,night:0,vig:.42,dust:1,fly:0,rain:0,key:'#ffc887',ki:2.7,hc:'#ffdcae',hg:'#2a2010',hi:.55,envI:.9,glow:.3,be:1},
+    mist:{e:1.05,s:.7,c:.86,tint:[.98,1.01,1.02],lift:[.035,.04,.04],fog:.62,fc:[.8,.85,.83],ray:.32,wet:0,night:0,vig:.25,dust:.45,fly:0,rain:0,key:'#fff1dc',ki:1.3,hc:'#e8f0ea',hg:'#3a4033',hi:.9,envI:.75,glow:.3,be:1},
+    rain:{e:.7,s:.78,c:1.08,tint:[.86,.95,1.03],lift:[0,0,.01],fog:.32,fc:[.5,.58,.6],ray:0,wet:1,night:0,vig:.5,dust:0,fly:0,rain:1,key:'#cfdbe4',ki:.95,hc:'#a9b9c0',hg:'#1b2220',hi:.75,envI:.7,glow:.3,be:.85},
+    night:{e:.52,s:.45,c:1.08,tint:[.55,.76,1.22],lift:[0,.004,.018],fog:.14,fc:[.08,.12,.24],ray:0,wet:.3,night:1,vig:.68,dust:0,fly:1,rain:0,key:'#9fb4ff',ki:.5,hc:'#40508a',hg:'#05080c',hi:.22,envI:.25,glow:.9,be:.6}};
+  const C=JSON.parse(JSON.stringify(MO.golden)),cK=new THREE.Color(C.key),cH=new THREE.Color(C.hc),cG=new THREE.Color(C.hg);let MT=MO.golden;
+  const setMode=m=>{MT=MO[m]||MO.golden;$$('#fmodes .btn').forEach(b=>b.classList.toggle('on',b.dataset.m===m));aMode(m)};
+  const lerpMood=k=>{for(const key in MT){const v=MT[key];if(typeof v==='number')C[key]+=(v-C[key])*k;else if(Array.isArray(v))v.forEach((x,i)=>C[key][i]+=(x-C[key][i])*k)}
+    cK.lerp(new THREE.Color(MT.key),k);cH.lerp(new THREE.Color(MT.hc),k);cG.lerp(new THREE.Color(MT.hg),k)};
+  /* ---- pohled a cesta ---- */
+  let Wd=1,Hd=1;
+  const coverH=a=>a>PA?PW/a:PH;
+  const rect=(v,a)=>{let vw,vh;if(a>PA){vw=PW/v.z;vh=vw/a}else{vh=PH/v.z;vw=vh*a}const x=Math.max(0,Math.min(PW-vw,v.cx-vw/2)),y=Math.max(0,Math.min(PH-vh,v.cy-vh/2));return [x,y,vw,vh]};
+  const viewOf=st=>{const L=LOC[st.li],a=Wd/Hd;if(st.bi===undefined)return {cx:a<1.1?L.mob:PW/2,cy:PH/2,z:1};
+    const q=L.b[st.bi],z=Math.min(a<1.1?2.1:2.4,Math.max(1.15,coverH(a)*(a<1.1?.34:.42)/q.len)),vh=coverH(a)/z,vw=vh*a;
+    return {cx:q.x-(a>1.1?vw*.14:0),cy:q.y-q.len*.18+(a<1.1?vh*.12:0),z}};
+  const lv=(A,B,f)=>({cx:A.cx+(B.cx-A.cx)*f,cy:A.cy+(B.cy-A.cy)*f,z:A.z+(B.z-A.z)*f});
+  const ez=f=>f<.5?4*f*f*f:1-Math.pow(-2*f+2,3)/2;
+  let P=0,PT=0,idle=0,lastStop=-1,lastT=0,loaded=false;
+  const go=v=>{PT=Math.max(0,Math.min(ST.length-1,v))};
+  /* ---- ovládání ---- */
+  const fp=$('#fpanel'),hsL=$('#fhs');
+  BE.forEach((b,i)=>{const e=document.createElement('button');e.className='fhs';e.type='button';e.setAttribute('aria-label','Najít: '+b.s.cz);e.innerHTML=`<i></i><span>${b.s.cz}</span>`;
+    e.onclick=()=>go(ST.findIndex(x=>x.li===b.li&&x.bi===b.bi));hsL.appendChild(e);b.hs=e});
+  const tr=$('#ftrack');tr.innerHTML=ST.map((s,i)=>`<li><button type="button" data-st="${i}" aria-label="${s.bi===undefined?LOC[s.li].t:SP.find(x=>x.id===LOC[s.li].b[s.bi].id).cz}" class="${s.bi===undefined?'w':''}"></button></li>`).join('');
+  tr.onclick=e=>{const b=e.target.closest('[data-st]');if(b)go(+b.dataset.st)};
+  $('#fprev').onclick=()=>go(Math.round(PT)-1);$('#fnext').onclick=()=>go(Math.round(PT)+1);
+  $('#forest').addEventListener('wheel',e=>{if(e.target.closest('.fbar'))return;e.preventDefault();const d=e.deltaMode===1?e.deltaY*18:e.deltaY;PT=Math.max(0,Math.min(ST.length-1,PT+d*.0014));idle=.28},{passive:false});
+  let dn=null;
+  cv.addEventListener('pointerdown',e=>{dn={x:e.clientX,y:e.clientY,p:PT,t:performance.now()};cv.setPointerCapture(e.pointerId)});
+  cv.addEventListener('pointermove',e=>{if(!dn)return;const dx=e.clientX-dn.x,dy=e.clientY-dn.y,d=Math.abs(dy)>Math.abs(dx)?dy:dx;if(Math.hypot(dx,dy)>8){PT=Math.max(0,Math.min(ST.length-1,dn.p-d/Math.min(innerWidth,innerHeight)*1.3));idle=10}});
+  cv.addEventListener('pointerup',e=>{if(!dn)return;const dx=e.clientX-dn.x,dy=e.clientY-dn.y,moved=Math.hypot(dx,dy);
+    if(moved<8)pick(e);else{const d=Math.abs(dy)>Math.abs(dx)?dy:dx;go(Math.abs(d)>40?Math.round(dn.p)+(d<0?1:-1):Math.round(dn.p))}dn=null});
+  const ray2=new THREE.Raycaster(),pt=new THREE.Vector2();
+  const pick=e=>{const k=Math.round(P),st=ST[k];const rc=cv.getBoundingClientRect();pt.set((e.clientX-rc.left)/rc.width*2-1,-(e.clientY-rc.top)/rc.height*2+1);
+    const R=rect(curV,Wd/Hd);cam.setViewOffset(PW,PH,R[0],R[1],R[2],R[3]);cam.updateMatrixWorld();ray2.setFromCamera(pt,cam);
+    const objs=BE.filter(b=>b.li===st.li&&b.obj).map(b=>b.obj);const h=ray2.intersectObjects(objs,true)[0];
+    if(h){const b=BE.find(b=>b.obj&&(b.obj===h.object||b.obj.getObjectById(h.object.id)));if(b)go(ST.findIndex(x=>x.li===b.li&&x.bi===b.bi))}};
+  const keys=e=>{if(!fOpen||e.target.closest('input'))return;if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();go(Math.round(PT)+1)}
+    if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();go(Math.round(PT)-1)}};addEventListener('keydown',keys);
+  fp.onclick=e=>{const g=e.target.closest('[data-go]');if(g){closeForest();openSpecies(+g.dataset.go,'3d');return}if(e.target.closest('[data-next]'))go(Math.round(PT)+1);if(e.target.closest('[data-first]'))go(0)};
+  const panel=k=>{const st=ST[k],L=LOC[st.li],last=k===ST.length-1;
+    if(st.bi===undefined){const nb=L.b.length;fp.innerHTML=`<p class="fstep">${st.li+1}<span>/${LOC.length}</span></p><h3>${L.t}</h3><p>${L.d}</p><p class="fhint">${nb===1?'Je tu schovaný jeden brouk.':'Jsou tu schovaní '+nb+' brouci.'} Posouvej dál nebo klikni na zářící bod.</p>`}
+    else{const q=L.b[st.bi],s=SP.find(x=>x.id===q.id),i=SP.indexOf(s);
+      fp.innerHTML=`<h3>${s.cz}</h3><p class="lat">${s.lat}</p><p>${s.facts[0]}</p><div class="row"><button class="btn pri" data-go="${i}" type="button">Otevřít v katalogu</button>${last?'<button class="btn" data-first type="button">Projít znovu</button>':'<button class="btn" data-next type="button">Pokračovat</button>'}</div>`}
+    $$('#ftrack button').forEach((b,i)=>{b.classList.toggle('on',i===k);b.setAttribute('aria-current',i===k?'step':'false')});
+    $('#fprev').disabled=k===0;$('#fnext').disabled=last};
+  const fload=$('#fload');
+  function ready(){if(!loaded&&texs[0]&&texs[0].image){loaded=true;fload.hidden=true}}
+  /* ---- chůze brouka po povrchu ---- */
+  const walk=(b,dt)=>{const st=b.st,q=b.q;if(RMm){b.W.rotation.y=st.a;return}
+    if(st.pause>0){st.pause-=dt;st.walk=Math.max(0,st.walk-dt*3);if(st.pause<=0){st.turn=(Math.random()-.5)*1.1;st.go=2+Math.random()*4}}
+    else{st.walk=Math.min(1,st.walk+dt*2);st.go-=dt;const d=Math.hypot(st.x,st.z);
+      if(d>q.R*.8){const want=Math.atan2(-st.x,-st.z);let da=((want-st.a+Math.PI)%(Math.PI*2)+Math.PI*2)%(Math.PI*2)-Math.PI;st.a+=Math.sign(da)*Math.min(Math.abs(da),dt*1.2)}else st.a+=st.turn*dt;
+      const v=.16*st.walk;st.x+=Math.sin(st.a)*v*dt;st.z+=Math.cos(st.a)*v*dt;if(st.go<=0)st.pause=1.5+Math.random()*3.5}
+    b.W.position.set(st.x,Math.abs(Math.sin(performance.now()/1000*14))*.006*st.walk,st.z);b.W.rotation.set(0,st.a,Math.sin(performance.now()/1000*14)*.008*st.walk)};
+  const fit=()=>{Wd=innerWidth;Hd=innerHeight;r.setSize(Wd,Hd,false);pu.asp.value=Wd/Hd;lastStop=-1};addEventListener('resize',()=>{if(fOpen)fit()});
+  let curV={cx:PW/2,cy:PH/2,z:1};
+  const passBeetles=(li,R,op,env)=>{groups.forEach((g,i)=>g.visible=i===li);const L=LOC[li];
+    sun.position.set(L.sun[0],L.sun[1],L.sun[2]-D);sun.intensity=C.ki*(L.li||1);hemi.intensity=C.hi*(L.li||1);sc.environment=envs[li]||null;
+    BE.forEach(b=>{if(b.li!==li)return;const o=op*b.op;b.mats.forEach(m=>{m.opacity=o;m.envMapIntensity=C.envI;m.depthWrite=o>.98});b.sh.material.opacity=.55*o;b.ao.material.opacity=.8*o;
+      if(b.obj&&b.obj.userData.gs)b.obj.userData.gs.material.opacity=o*(C.glow*.6+.4*Math.sin(performance.now()/1000*3)*C.glow)});
+    cam.setViewOffset(PW,PH,R[0],R[1],R[2],R[3]);r.toneMappingExposure=1.05*C.be;r.render(sc,cam);r.toneMappingExposure=1.05};
+  const update=t=>{const dt=Math.min(.05,t-(lastT||t));lastT=t;
+    if(idle>0){idle-=dt;if(idle<=0)go(Math.round(PT))}
+    P+=(PT-P)*(1-Math.exp(-dt*(RMm?12:2.6)));if(Math.abs(PT-P)<.0005)P=PT;
+    const k=Math.min(ST.length-2,Math.floor(P)),f=Math.max(0,Math.min(1,P-k)),A=ST[k],B=ST[k+1],a=Wd/Hd;
+    const near=Math.round(P);if(near!==lastStop&&Math.abs(P-near)<.3){lastStop=near;panel(near);const s=ST[near];loadLoc(s.li);loadLoc(s.li+1);
+      if(!LOW&&s.bi!==undefined){const b=BE.find(b=>b.li===s.li&&b.bi===s.bi);if(b)loadB(b,1)}}
+    lerpMood(1-Math.exp(-dt*1.6));
+    const br=RMm?0:1,drift=v=>({cx:v.cx+Math.sin(t*.13)*5*br,cy:v.cy+Math.sin(t*.11+1)*3*br,z:v.z*(1+Math.sin(t*.09)*.006*br)});
+    let vA,vB=null,liA=A.li,liB=B.li,mix=0;
+    if(A.li===B.li){vA=lv(viewOf(A),viewOf(B),ez(f))}
+    else{const e=ez(f),va=viewOf(A),vb=viewOf(B);vA={...va,z:va.z*(1+.3*e)};vB={...vb,z:vb.z*(1.1-.1*e)};mix=Math.max(0,Math.min(1,(f-.2)/.6));mix=mix*mix*(3-2*mix)}
+    vA=drift(vA);if(vB)vB=drift(vB);curV=mix>.5?vB:vA;
+    const RA=rect(vA,a),RB=vB?rect(vB,a):RA;
+    pu.tA.value=texs[liA]&&texs[liA].image?texs[liA]:blank;pu.tB.value=vB&&texs[liB]&&texs[liB].image?texs[liB]:pu.tA.value;
+    pu.rA.value.set(RA[0]/PW,RA[1]/PH,RA[2]/PW,RA[3]/PH);pu.rB.value.set(RB[0]/PW,RB[1]/PH,RB[2]/PW,RB[3]/PH);pu.mixAB.value=mix;pu.time.value=t;
+    const bl=v=>Math.max(0,(v.z-1.12))*.0026+(A.li!==B.li?Math.sin(f*Math.PI)*.002:0);pu.blurA.value=bl(vA);pu.blurB.value=vB?bl(vB):0;
+    pu.sunA.value.set(...LOC[liA].ray);pu.sunB.value.set(...LOC[liB].ray);pu.rsA.value=LOC[liA].rs;pu.rsB.value=LOC[liB].rs;
+    pu.e.value=C.e;pu.s.value=C.s;pu.c.value=C.c;pu.tint.value.set(...C.tint);pu.lift.value.set(...C.lift);pu.fog.value=C.fog;pu.fc.value.set(...C.fc);pu.ray.value=C.ray;pu.night.value=C.night;pu.vig.value=C.vig;pu.wet.value=C.wet;
+    hemi.color.copy(cH);hemi.groundColor.copy(cG);sun.color.copy(cK);fill.intensity=.25+C.hi*.2;
+    BE.forEach(b=>{const vis=b.li===liA||(mix>0&&b.li===liB);if(b.obj&&vis)b.op=Math.min(1,b.op+dt*1.5);if(vis)walk(b,dt)});
+    r.clear();r.render(pScene,oCam);r.clearDepth();
+    passBeetles(liA,RA,1-mix,0);if(mix>.001){r.clearDepth();passBeetles(liB,RB,mix,0)}
+    /* částice */
+    dust.material.opacity=C.dust*.55;flies.material.opacity=C.fly;rain.material.opacity=C.rain*.38;
+    if(dust.material.opacity>.01){const p=dust.geometry.attributes.position.array,b=dust.userData.base,ph=dust.userData.ph;for(let i=0;i<ph.length;i++){p[i*3]=b[i*3]+Math.sin(t*.15+ph[i])*.25;p[i*3+1]=b[i*3+1]+Math.sin(t*.21+ph[i]*2)*.18}dust.geometry.attributes.position.needsUpdate=true}
+    if(C.fly>.01){const p=flies.geometry.attributes.position.array,b=flies.userData.base,ph=flies.userData.ph,cc=flies.geometry.attributes.color.array;for(let i=0;i<ph.length;i++){p[i*3]=b[i*3]+Math.sin(t*.23+ph[i])*.6;p[i*3+1]=b[i*3+1]+Math.sin(t*.31+ph[i]*3)*.3;p[i*3+2]=b[i*3+2]+Math.cos(t*.19+ph[i])*.5;
+      const g=Math.max(0,Math.sin(t*(.8+ph[i]*.15)+ph[i]*5));const v=g*g*g;cc[i*3]=v;cc[i*3+1]=v;cc[i*3+2]=v}flies.geometry.attributes.position.needsUpdate=true;flies.geometry.attributes.color.needsUpdate=true}
+    if(C.rain>.01){const p=rg.attributes.position.array;for(let i=0;i<p.length;i+=6){const z=-p[i+2],sp=dt*(3.2+z*.35);p[i+1]-=sp;p[i+4]-=sp;p[i]-=sp*.09;p[i+3]-=sp*.09;if(p[i+4]<-TH*z){const[x,y]=inFr(z);p[i]=x;p[i+1]=TH*z+.3;p[i+3]=x-.03;p[i+4]=TH*z-.02}}rg.attributes.position.needsUpdate=true}
+    if(C.dust>.01||C.fly>.01||C.rain>.01){r.clearDepth();cam.setViewOffset(PW,PH,RA[0],RA[1],RA[2],RA[3]);r.render(fx,cam)}
+    /* body k objevení na celkových záběrech */
+    const wide=ST[Math.round(P)].bi===undefined?1-Math.min(1,Math.abs(P-Math.round(P))*4):0;
+    BE.forEach(b=>{const on=b.li===liA&&wide>.05&&b.op>.5;b.hs.style.opacity=on?wide:0;b.hs.style.pointerEvents=on&&wide>.6?'auto':'none';b.hs.tabIndex=on&&wide>.6?0:-1;
+      if(on){const x=(b.q.x-RA[0])/RA[2]*Wd,y=(b.q.y-b.q.len*.15-RA[1])/RA[3]*Hd;b.hs.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`}})};
+  loadLoc(0);loadLoc(1);setMode('golden');panel(0);
+  return{fit,update,setMode,go,reset:()=>{PT=P=0;lastStop=-1}};
+}
+function openForest(){$('#forest').hidden=false;document.body.style.overflow='hidden';fOpen=true;if(!F)F=makeForest();window.__F=F;F.fit();$('#closeForest').focus()}
+function closeForest(){$('#forest').hidden=true;document.body.style.overflow='';fOpen=false}
+$$('[data-forest]').forEach(b=>b.onclick=openForest);$('#closeForest').onclick=closeForest;
+addEventListener('keydown',e=>{if(e.key==='Escape'&&fOpen)closeForest()});
+$('#fmodes').onclick=e=>{const b=e.target.closest('[data-m]');if(b&&F)F.setMode(b.dataset.m)};
+const tick=ms=>{requestAnimationFrame(tick);const t=ms/1000;if(fOpen&&F){F.update(t);return}if(H&&H.visible)H.update(t);if(S.visible&&S.shown)S.update(t)};
+requestAnimationFrame(tick);
+}
+}
+</script>
+</body>
+</html>
